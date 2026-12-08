@@ -1,0 +1,251 @@
+:root {
+  --bg: #f3efe6;
+  --panel: #fbf9f4;
+  --paper: #fffdf8;
+  --ink: #23211c;
+  --muted: #6f6a5f;
+  --line: #ddd5c4;
+  --accent: #7a2e2e;
+  --accent-ink: #fff;
+  --enabled: #e8efe2;
+  --enabled-line: #8aa37a;
+  --read: #315a7d;
+  --warn-bg: #fbe9d0;
+  --warn-line: #d79b4a;
+  --sel: #efe6d3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1b1a17;
+    --panel: #23221e;
+    --paper: #2a2925;
+    --ink: #e9e4d8;
+    --muted: #a39d90;
+    --line: #3d3a33;
+    --accent: #c46a5a;
+    --accent-ink: #1b1a17;
+    --enabled: #2c3527;
+    --enabled-line: #6f8a5f;
+    --read: #8fb6d8;
+    --warn-bg: #3a2e1c;
+    --warn-line: #a87a3a;
+    --sel: #34312a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1b1a17; --panel: #23221e; --paper: #2a2925; --ink: #e9e4d8; --muted: #a39d90;
+  --line: #3d3a33; --accent: #c46a5a; --accent-ink: #1b1a17; --enabled: #2c3527;
+  --enabled-line: #6f8a5f; --read: #8fb6d8; --warn-bg: #3a2e1c; --warn-line: #a87a3a; --sel: #34312a;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.btn {
+  font: inherit;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.small { padding: 4px 10px; font-size: 14px; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+.check { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; color: var(--muted); }
+.check.strong { color: var(--ink); font-weight: 500; }
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.case-title { font-family: "Noto Serif JP", serif; font-weight: 600; font-size: 18px; }
+.case-number { color: var(--muted); font-size: 14px; }
+.stepper { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; flex: 1; overflow-x: auto; }
+.stepper li {
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+.stepper li.done { color: var(--ink); }
+.stepper li.current { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.stepper li.locked { opacity: .45; }
+
+.banner {
+  padding: 10px 20px;
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-line);
+  font-size: 15px;
+}
+
+/* ---- layout ---- */
+.layout { flex: 1; display: grid; grid-template-columns: 440px 1fr; min-height: 0; }
+.sidebar { display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--panel); min-height: 0; }
+.filters { padding: 12px; border-bottom: 1px solid var(--line); display: grid; gap: 8px; }
+.filters input[type=search], .filters select {
+  font: inherit; width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); color: var(--ink);
+}
+.filter-row { display: flex; gap: 8px; align-items: center; }
+.filter-row select { flex: 1; }
+
+.doclist { flex: 1; overflow-y: auto; overflow-anchor: none; padding: 4px 0 12px; }
+.group-head {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line);
+  font-weight: 700; font-size: 14px;
+}
+.group-head .count { color: var(--muted); font-weight: 400; margin-left: 6px; }
+.group-actions { display: flex; gap: 4px; }
+.group-actions button { font: inherit; font-size: 13px; font-weight: 400; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 4px; padding: 1px 6px; cursor: pointer; }
+
+.item {
+  display: grid;
+  grid-template-columns: 20px 66px 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+.item:hover { background: var(--sel); }
+.item.selected { background: var(--sel); border-left-color: var(--accent); }
+.item.enabled .id { color: var(--enabled-line); }
+.item .id { font-weight: 700; font-size: 14px; white-space: nowrap; }
+.item .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item .meta { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.item.missing { opacity: .5; }
+
+.badge { font-size: 12px; padding: 1px 6px; border-radius: 4px; background: var(--read); color: var(--paper); }
+.chip { font-size: 13px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+.desk-summary {
+  border-top: 1px solid var(--line);
+  padding: 10px 12px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 14px; background: var(--enabled);
+}
+
+/* ---- pane ---- */
+.pane { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.tabs { display: flex; gap: 2px; padding: 8px 20px 0; border-bottom: 1px solid var(--line); }
+.tabs button {
+  font: inherit; background: none; border: none; padding: 8px 14px; cursor: pointer; color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.tabs button.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; }
+.tab { flex: 1; overflow-y: auto; padding: 20px; min-height: 0; }
+.empty { color: var(--muted); padding: 40px; text-align: center; }
+
+.doc { max-width: 860px; margin: 0 auto; }
+.doc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; }
+.doc-head > div { display: flex; gap: 8px; align-items: center; }
+
+.kind-help { position: relative; display: inline-flex; }
+.kind-icon {
+  font: inherit; font-size: 13px; font-weight: 700; line-height: 1;
+  width: 20px; height: 20px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--paper); color: var(--muted); cursor: help;
+}
+.kind-icon:hover, .kind-help.pinned .kind-icon { color: var(--accent); border-color: var(--accent); }
+.kind-pop {
+  display: none; position: absolute; top: calc(100% + 6px); left: -8px; z-index: 20;
+  width: min(400px, calc(100vw - 32px)); padding: 12px 14px;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.15); font-size: 14px; line-height: 1.7;
+}
+.kind-help:hover .kind-pop, .kind-help:focus-within .kind-pop, .kind-help.pinned .kind-pop { display: block; }
+.kind-pop dl { margin: 6px 0 0; }
+.kind-pop dt { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.kind-pop dd { margin: 0; }
+.doc-id { font-weight: 700; font-size: 18px; }
+.paper {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 36px 44px;
+  font-family: "Noto Serif JP", serif;
+  line-height: 1.9;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  overflow-x: auto;
+}
+.paper h1, .paper h2, .paper h3 { line-height: 1.5; }
+.paper h1 { font-size: 22px; }
+.paper h2 { font-size: 19px; }
+.paper h3 { font-size: 17px; }
+.paper table { border-collapse: collapse; font-size: 15px; margin: 12px 0; font-family: "Noto Sans JP", sans-serif; line-height: 1.5; }
+.paper th, .paper td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; }
+.paper th { background: var(--sel); }
+.paper pre { background: var(--sel); padding: 12px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.paper code { font-size: 14px; }
+.paper blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
+.paper hr { border: none; border-top: 1px dashed var(--line); margin: 24px 0; }
+
+#notes {
+  width: 100%; height: calc(100% - 40px); min-height: 300px;
+  font: 16px/1.8 "Noto Sans JP", sans-serif; padding: 16px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); color: var(--ink); resize: none;
+}
+.hint { color: var(--muted); margin: 0 0 10px; font-size: 14px; }
+.help { max-width: 760px; line-height: 1.9; }
+.help code { background: var(--sel); padding: 1px 5px; border-radius: 3px; }
+
+/* ---- plead ---- */
+.plead { max-width: 900px; margin: 0 auto; }
+.charge { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; background: var(--paper); }
+.charge h3 { margin: 0 0 8px; font-size: 16px; }
+.charge .claims { display: grid; gap: 4px; margin-bottom: 8px; }
+.charge input[type=text] {
+  font: inherit; width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink);
+}
+.result { border-left: 4px solid var(--muted); }
+.result.accepted { border-left-color: var(--enabled-line); }
+.result.wrong, .result.rejected { border-left-color: var(--accent); }
+.result.insufficient { border-left-color: var(--warn-line); }
+.ending { font-family: "Noto Serif JP", serif; line-height: 2; padding: 20px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 20px; white-space: pre-wrap; }
+
+/* ---- modal ---- */
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.4); display: grid; place-items: center; z-index: 10; }
+.modal[hidden] { display: none; }
+.modal-box { background: var(--panel); padding: 24px; border-radius: 8px; max-width: 460px; width: calc(100% - 32px); line-height: 1.8; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr; }
+  .sidebar { border-right: none; border-bottom: 1px solid var(--line); }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+  .paper { padding: 20px 16px; }
+  .tab { padding: 16px; }
+}
+
+.pleading {
+  width: 100%; min-height: 480px; font: 16px/1.8 "Noto Sans JP", sans-serif; padding: 16px;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink);
+}
+.result.partial { border-left-color: var(--warn-line); }
+.truth { margin: 20px 0; }
+.truth summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.plead .banner { border: 1px solid var(--warn-line); border-radius: 6px; }
+.desk-summary > div { flex: 1; min-width: 0; }
+.meter { height: 6px; background: var(--line); border-radius: 3px; margin: 4px 0; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--enabled-line); }

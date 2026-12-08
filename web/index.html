@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事件記録</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="case">
+      <div class="case-title" id="caseTitle"></div>
+      <div class="case-number" id="caseNumber"></div>
+    </div>
+    <ol class="stepper" id="stepper"></ol>
+    <button class="btn primary" id="nextPhase">次の段階へ進む</button>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="filters">
+        <input type="search" id="search" placeholder="題名・証拠番号で絞り込み">
+        <div class="filter-row">
+          <select id="category"><option value="">すべての種別</option></select>
+          <label class="check"><input type="checkbox" id="onlyEnabled"> 渡した資料だけ</label>
+        </div>
+      </div>
+      <div class="doclist" id="doclist"></div>
+      <div class="desk-summary">
+        <div id="deskStat"></div>
+        <button class="btn small" id="resetRead" title="Claude Code で /clear して新しい会話を始めたら押す">AIとの会話をリセットした</button>
+      </div>
+    </aside>
+
+    <section class="pane">
+      <nav class="tabs" id="tabs">
+        <button data-tab="doc" class="active">資料</button>
+        <button data-tab="notes">メモ</button>
+        <button data-tab="plead" id="pleadTab" hidden>最終弁論</button>
+        <button data-tab="help">遊び方</button>
+      </nav>
+
+      <div class="tab" data-tab="doc">
+        <div class="empty" id="docEmpty">左の一覧から資料を選んでください。</div>
+        <article class="doc" id="doc" hidden>
+          <header class="doc-head">
+            <div>
+              <span class="doc-id" id="docId"></span>
+              <span class="chip" id="docCat"></span>
+              <span class="kind-help" id="kindHelp" hidden>
+                <button type="button" class="kind-icon" id="kindIcon" aria-label="この種類の書類について" aria-expanded="false">?</button>
+                <span class="kind-pop" id="kindPop" role="tooltip"></span>
+              </span>
+              <span class="badge" id="docRead" hidden>AI既読</span>
+            </div>
+            <label class="check strong"><input type="checkbox" id="docEnabled"> AIに渡す</label>
+          </header>
+          <div class="paper" id="docBody"></div>
+        </article>
+      </div>
+
+      <div class="tab" data-tab="notes" hidden>
+        <p class="hint">自分用のメモです（AIには渡りません）。自動で保存されます。</p>
+        <textarea id="notes" spellcheck="false"></textarea>
+      </div>
+
+      <div class="tab" data-tab="plead" hidden>
+        <div id="plead"></div>
+      </div>
+
+      <div class="tab help" data-tab="help" hidden>
+        <h2>遊び方</h2>
+        <p>あなたは桜坂法律事務所の弁護士です。業務上不正領得の罪で起訴された依頼人を弁護します。</p>
+        <h3>AIと一緒に考える</h3>
+        <ol>
+          <li>資料の「AIに渡す」にチェックを入れると、その資料が <code>desk/docs/</code> に置かれます。</li>
+          <li>ターミナルで <code>desk/</code> フォルダに移動し、<code>claude</code> を起動します。AIは渡された資料だけを読めます。</li>
+          <li>AIが読んだ資料には「AI既読」が付きます。</li>
+          <li>AIの記憶には上限があります。「渡している資料」と「この会話でAIが既に読んだ資料」の合計が3万字までです。何を渡すかは、あなたが選んでください。</li>
+          <li>一度読ませた資料を外しても、AIはその内容を覚えています。忘れさせたいときは Claude Code で <code>/clear</code> し、「AIとの会話をリセットした」を押してください。</li>
+        </ol>
+        <h3>手続きを進める</h3>
+        <p>「次の段階へ進む」で手続きが進み、新しい資料が届きます。段階は戻せません。</p>
+        <h3>最終弁論</h3>
+        <p>最後の段階で、公訴事実ごとに弁護側の主張と根拠の証拠番号を提出します。存在しない証拠番号を挙げた主張は却下されます。</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">やめる</button>
+        <button class="btn primary" id="modalOk">進む</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

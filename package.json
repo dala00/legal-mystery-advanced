@@ -1,0 +1,11 @@
+{
+  "name": "legal-mystery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server/server.mjs"
+  },
+  "dependencies": {
+    "marked": "^12.0.2"
+  }
+}

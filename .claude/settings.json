@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./case/**)",
+      "Read(./judge/**)",
+      "Read(./save/**)",
+      "Read(./desk/docs/**)",
+      "Edit",
+      "Write",
+      "Bash",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch"
+    ]
+  },
+  "autoMemoryEnabled": false
+}
