@@ -73,10 +73,14 @@ function readDocIds() {
   return [...ids];
 }
 
+// 資料の字数。メールのインターネットヘッダー（``` で囲んだ部分）は数えない
+// （全メールに付いていて量が多く、数えると上限がメール資料だけで埋まってしまうため）
+const countChars = (text) => (text == null ? 0 : text.replace(/```[\s\S]*?```\n*/g, '').length);
+
 // AI の記憶に載っている（載りうる）字数：渡している資料 ∪ 既読の資料
 function memoryChars(enabledIds = state.enabled) {
   const ids = new Set([...enabledIds, ...readDocIds()]);
-  return [...ids].reduce((n, id) => n + (docText(docById.get(id))?.length ?? 0), 0);
+  return [...ids].reduce((n, id) => n + countChars(docText(docById.get(id))), 0);
 }
 
 // ---- desk の同期 ----
@@ -96,7 +100,7 @@ function syncDesk() {
     const dest = path.join(DESK_DOCS, doc.file);
     // 中身が同じなら書き換えない（タイムスタンプを動かさない）
     if (!fs.existsSync(dest) || fs.readFileSync(dest, 'utf8') !== text) fs.writeFileSync(dest, text);
-    rows.push(`| ${doc.id} | ${doc.title} | ${doc.category} | docs/${doc.file} | ${text.length.toLocaleString()} |`);
+    rows.push(`| ${doc.id} | ${doc.title} | ${doc.category} | docs/${doc.file} | ${countChars(text).toLocaleString()} |`);
   }
 
   const phase = manifest.phases.find((p) => p.id === state.phase);
@@ -144,7 +148,7 @@ async function readBody(req) {
 function publicState() {
   const docs = manifest.docs.filter(isUnlocked).map((d) => {
     const text = docText(d);
-    return { ...d, chars: text?.length ?? 0, missing: text == null };
+    return { ...d, chars: countChars(text), missing: text == null };
   });
   return {
     title: manifest.title,

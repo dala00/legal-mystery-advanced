@@ -273,6 +273,19 @@ td.slashed { background: linear-gradient(to top right, transparent calc(50% - 1p
 .layout-statement .sheet p { margin: 0 0 0.9em; }
 .layout-statement .sheet .signature { text-align: right; }
 
+/* 明細・ログ・台帳：システムから出力した帳票 */
+.layout-ledger .sheet { font-family: "Noto Sans JP", sans-serif; font-size: 14px; line-height: 1.7; }
+.layout-ledger .sheet table { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.layout-ledger .sheet th { background: #e4e9ee; }
+.layout-ledger .sheet tbody tr:nth-child(even) td { background: #f4f6f8; }
+.layout-ledger .sheet pre, .layout-ledger .sheet code { font-family: "Consolas", "Menlo", monospace; }
+
+/* 新聞記事：段組み */
+.layout-news .sheet { font-size: 15px; line-height: 1.85; }
+.layout-news .sheet .news-dateline { column-span: all; font-size: 13px; color: var(--sheet-muted); border-bottom: 1px solid var(--sheet-ink); padding-bottom: 4px; }
+.layout-news .sheet .news-headline { column-span: all; font-size: 26px; font-weight: 700; line-height: 1.45; margin: 8px 0 18px; }
+@media (min-width: 900px) { .layout-news .sheet { column-count: 2; column-gap: 32px; column-rule: 1px solid var(--sheet-line); } }
+
 /* 稟議書：罫線の様式 */
 .layout-ringi .sheet table { width: 100%; font-family: "Noto Sans JP", sans-serif; }
 .layout-ringi .sheet th, .layout-ringi .sheet td { border-color: #8f897d; }
@@ -292,6 +305,25 @@ td.slashed { background: linear-gradient(to top right, transparent calc(50% - 1p
 .layout-memo .sheet p { margin: 0 0 var(--rule); }
 .layout-memo .sheet hr { border-top-color: #bfd3ea; }
 .layout-memo .sheet .hw { font-size: 1em; }
+
+/* メール：メールソフトから印刷したもの。1 通ずつ紙を分ける */
+.layout-mail .sheet { background: none; box-shadow: none; padding: 0; }
+.mail-intro, .mail {
+  background: var(--sheet); color: var(--sheet-ink); padding: 28px 36px; margin-bottom: 18px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px rgb(0 0 0 / 0.18); border-radius: 2px;
+  font-family: "Noto Sans JP", sans-serif; line-height: 1.75;
+}
+.mail-intro { font-size: 14px; }
+.mail-label { font-size: 13px; color: var(--sheet-muted); margin-bottom: 8px; }
+.sheet .mail-fields { width: 100%; margin: 0 0 4px; font-size: 14px; border-bottom: 2px solid var(--sheet-ink); }
+.sheet .mail-fields th, .sheet .mail-fields td { border: none; padding: 1px 0; background: none; text-align: left; }
+.sheet .mail-fields th { width: 4.5em; color: var(--sheet-muted); font-weight: 500; }
+.mail-header { margin: 6px 0 12px; font-size: 12px; }
+.mail-header summary { cursor: pointer; color: var(--sheet-muted); user-select: none; }
+.mail-header summary:hover { color: var(--sheet-ink); }
+.sheet .mail-header pre { margin: 6px 0 0; font-size: 12px; line-height: 1.5; white-space: pre; overflow-x: auto; }
+.mail-body { white-space: pre-wrap; font-size: 15px; margin-top: 10px; }
+@media (max-width: 800px) { .mail-intro, .mail { padding: 20px 18px; } }
 
 /* メッセージ履歴：チャット画面を印刷したもの */
 .layout-chat .sheet { background: #eef1f4; font-family: "Noto Sans JP", sans-serif; line-height: 1.6; padding: 32px 28px; }

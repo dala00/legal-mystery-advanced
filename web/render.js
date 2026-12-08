@@ -9,8 +9,17 @@ const LAYOUTS = {
   供述調書: 'statement',
   弁解録取書: 'statement',
   身上調書: 'statement',
+  捜査報告書: 'statement',
+  起訴状: 'statement',
+  告訴状: 'statement',
+  勾留状: 'statement',
+  預金取引明細: 'ledger',
+  システム記録: 'ledger',
+  社内台帳: 'ledger',
+  報道: 'news',
   稟議書: 'ringi',
   メッセージ履歴: 'chat',
+  メール: 'mail',
   接見メモ: 'memo',
   被疑者ノート: 'memo',
 };
@@ -84,6 +93,53 @@ function chat(md, marked, other) {
   return out.join('\n');
 }
 
+// メール：「---」で区切られた 1 通ずつを、メールソフトから印刷したような体裁にする。
+// インターネットヘッダー（``` で囲んだ部分）は折りたたんでおき、開くと読める
+const MAIL_FIELD = /^(日時|From|To|CC|Cc|件名|Date|Subject)\s*[：:]\s?(.*)$/;
+const FIELD_LABEL = { 日時: '日時', Date: '日時', From: '差出人', To: '宛先', CC: 'CC', Cc: 'CC', 件名: '件名', Subject: '件名' };
+
+function mail(md, marked) {
+  const [intro, ...messages] = md.split(/\n---\n/);
+  const out = [intro.trim() ? `<div class="mail-intro">${marked.parse(inline(intro), { breaks: true })}</div>` : ''];
+  for (const raw of messages) {
+    const headerBlock = raw.match(/```\n?([\s\S]*?)```/)?.[1];
+    const lines = raw.replace(/```[\s\S]*?```/, '').split('\n');
+    const label = [];
+    const fields = [];
+    const body = [];
+    let stage = 'label';
+    for (const line of lines) {
+      const f = line.match(MAIL_FIELD);
+      if (stage !== 'body' && f) {
+        stage = 'fields';
+        fields.push([FIELD_LABEL[f[1]], f[2]]);
+      } else if (stage === 'fields' && /^本文\s*[：:]\s*$/.test(line)) {
+        stage = 'body';
+      } else if (stage === 'fields' && line.trim() === '' && fields.length) {
+        stage = 'body';
+      } else if (stage === 'label') {
+        if (line.trim()) label.push(line);
+      } else {
+        body.push(line);
+      }
+    }
+    if (!fields.length) {
+      out.push(marked.parse(inline(raw), { breaks: true }));
+      continue;
+    }
+    out.push(`<article class="mail">
+      ${label.length ? `<div class="mail-label">${esc(label.join(' '))}</div>` : ''}
+      <table class="mail-fields">${fields
+        .filter(([, v]) => v.trim())
+        .map(([k, v]) => `<tr><th>${k}</th><td>${esc(v)}</td></tr>`)
+        .join('')}</table>
+      ${headerBlock ? `<details class="mail-header"><summary>インターネットヘッダー</summary><pre>${esc(headerBlock.trim())}</pre></details>` : ''}
+      <div class="mail-body">${esc(body.join('\n').trim())}</div>
+    </article>`);
+  }
+  return out.join('\n');
+}
+
 // 先頭の「【証拠番号】題名」と書き起こしの但し書きを、紙の外の見出しに分ける
 function splitHeader(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
@@ -97,7 +153,10 @@ export function renderDoc(el, md, kind, marked) {
   const layout = LAYOUTS[kind] ?? 'plain';
   const { title, note, body } = splitHeader(md);
   const other = md.match(/相手の表示名は「([^」]+)」/)?.[1];
-  const html = layout === 'chat' ? chat(body, marked, other) : marked.parse(inline(body), { breaks: true });
+  const html =
+    layout === 'chat' ? chat(body, marked, other)
+    : layout === 'mail' ? mail(body, marked)
+    : marked.parse(inline(body), { breaks: true });
   el.className = `paper layout-${layout}`;
   el.innerHTML = `${title ? `<div class="paper-label">${esc(title)}</div>` : ''}
     ${note ? `<p class="transcription-note">${esc(note)}</p>` : ''}
@@ -117,5 +176,11 @@ function decorate(sheet) {
   }
   for (const td of sheet.querySelectorAll('td')) {
     if (td.querySelector('.slash')) td.classList.add('slashed');
+  }
+  // 新聞記事：最初の段落が紙名と日付、次が見出し
+  if (sheet.parentElement.classList.contains('layout-news')) {
+    const [dateline, headline] = sheet.querySelectorAll(':scope > p');
+    dateline?.classList.add('news-dateline');
+    headline?.classList.add('news-headline');
   }
 }

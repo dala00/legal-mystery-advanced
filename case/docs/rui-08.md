@@ -1,8 +1,21 @@
 【類-08】押収メール（三枝遼 2025年7月〜9月）
 
 押収物（三枝遼使用PC KHS-PC-0633 メールボックス）から抽出したメールの印字。対象期間は2025年7月1日から9月30日まで。受信・送信を問わず日付順に並べ、添付ファイルは省略した。社内の宛先は表示名のまま印字している。
+各メールは、インターネットヘッダーを含めて印字した。
 
 ---
+
+```
+Received: from KHS-PC-0610 ([10.0.21.10])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 80BF6FA0CA
+        for <keiri@kohoku-seiki.example.jp>; Tue, 1 Jul 2025 09:10:41 +0900 (JST)
+Message-ID: <e29e40e41276$33e22608$3d027e03$@kohoku-seiki.example.jp>
+Date: Tue, 1 Jul 2025 09:10:36 +0900
+From: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+To: <keiri@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?N+aciOOBruS6iOWumg==?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/07/01(火) 09:10
 From：堀 正人
@@ -16,6 +29,18 @@ CC：
 
 ---
 
+```
+Received: from mx01.rinkai-tax.example.jp (mx01.rinkai-tax.example.jp [203.0.113.45])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPS id 07E96527B8
+        for <r.saegusa@kohoku-seiki.example.jp>; Mon, 7 Jul 2025 10:22:43 +0900 (JST)
+Message-ID: <9c0e46ab32f6$643f47a8$8f50f78a$@rinkai-tax.example.jp>
+Date: Mon, 7 Jul 2025 10:22:41 +0900
+From: =?UTF-8?B?5bCP55SwIOaBreW5sw==?= <k.oda@rinkai-tax.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5rqQ5rOJ5omA5b6X56iO44Gu57SN5LuY44Gr44Gk44GE44Gm?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/07/07(月) 10:22
 From：小田 恭平 <k.oda@rinkai-tax.example.jp>
 To：三枝 遼
@@ -27,6 +52,18 @@ CC：
 
 ---
 
+```
+Received: from KHS-PC-0612 ([10.0.21.12])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id D87C4F086C
+        for <all-staff@kohoku-seiki.example.jp>; Tue, 15 Jul 2025 13:00:16 +0900 (JST)
+Message-ID: <56f242a70be6$a116ef89$b0657f6c$@kohoku-seiki.example.jp>
+Date: Tue, 15 Jul 2025 13:00:14 +0900
+From: =?UTF-8?B?5Lit5Y6fIOe+jue0gA==?= <m.nakahara@kohoku-seiki.example.jp>
+To: <all-staff@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5aSP5a2j5LyR5qWt44Gu44GK55+l44KJ44Gb?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/07/15(火) 13:00
 From：中原 美紀
 To：全社員
@@ -37,6 +74,18 @@ CC：
 総務部 中原
 
 ---
+
+```
+Received: from KHS-PC-0633 ([10.0.21.33])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 51D167256B
+        for <m.hori@kohoku-seiki.example.jp>; Mon, 28 Jul 2025 16:35:52 +0900 (JST)
+Message-ID: <27adc4cea9b7$6b478fd1$32dee190$@kohoku-seiki.example.jp>
+Date: Mon, 28 Jul 2025 16:35:47 +0900
+From: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?N+aciDMx5pel5pSv5omV5LqI5a6a?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/07/28(月) 16:35
 From：三枝 遼
@@ -50,6 +99,18 @@ CC：
 
 ---
 
+```
+Received: from KHS-PC-0610 ([10.0.21.10])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 0B769C8ED9
+        for <r.saegusa@kohoku-seiki.example.jp>; Thu, 31 Jul 2025 11:14:52 +0900 (JST)
+Message-ID: <de6ebae77d6f$eb72142d$35dae43a$@kohoku-seiki.example.jp>
+Date: Thu, 31 Jul 2025 11:14:49 +0900
+From: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?UmU6IDfmnIgzMeaXpeaUr+aJleS6iOWumg==?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/07/31(木) 11:14
 From：堀 正人
 To：三枝 遼
@@ -60,6 +121,18 @@ CC：
 堀
 
 ---
+
+```
+Received: from KHS-PC-0635 ([10.0.21.35])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 7F7A7C7C36
+        for <keiri@kohoku-seiki.example.jp>; Thu, 31 Jul 2025 19:05:43 +0900 (JST)
+Message-ID: <d217259499b6$d700bb34$d38e010e$@kohoku-seiki.example.jp>
+Date: Thu, 31 Jul 2025 19:05:39 +0900
+From: =?UTF-8?B?5qOu55SwIOWBpeWQvg==?= <k.morita@kohoku-seiki.example.jp>
+To: <keiri@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?N+aciOW6pue3oOOCgSDpgLLmjZc=?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/07/31(木) 19:05
 From：森田 健吾
@@ -73,6 +146,18 @@ CC：
 
 ---
 
+```
+Received: from KHS-PC-0620 ([10.0.21.20])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id F5FAE93F4E
+        for <all-staff@kohoku-seiki.example.jp>; Wed, 6 Aug 2025 09:00:07 +0900 (JST)
+Message-ID: <2260557e11ad$c9bf151f$a3a264bb$@kohoku-seiki.example.jp>
+Date: Wed, 6 Aug 2025 09:00:05 +0900
+From: =?UTF-8?B?5YmN5bedIOaLk+S5nw==?= <t.maekawa@kohoku-seiki.example.jp>
+To: <all-staff@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?44CQ5oOF5aCx44K344K544OG44Og6Kqy44CR5oOF5aCx44K744Kt44Ol44Oq44OG44Kj56CU5L+u77yIZS3jg6njg7zjg4vjg7PjgrDvvInlj5forJvjga7jgYrpoZjjgYQ=?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/08/06(水) 09:00
 From：前川 拓也
 To：全社員
@@ -84,6 +169,18 @@ CC：
 
 ---
 
+```
+Received: from KHS-PC-0610 ([10.0.21.10])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 158D8F0154
+        for <r.saegusa@kohoku-seiki.example.jp>; Wed, 20 Aug 2025 15:40:40 +0900 (JST)
+Message-ID: <9993fb15192e$6c0eb7e0$f72bcc50$@kohoku-seiki.example.jp>
+Date: Wed, 20 Aug 2025 15:40:38 +0900
+From: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5LiL5pyf5LqI566X44Gu6KaL55u044GX?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/08/20(水) 15:40
 From：堀 正人
 To：三枝 遼
@@ -94,6 +191,18 @@ CC：
 堀
 
 ---
+
+```
+Received: from KHS-PC-0634 ([10.0.21.34])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id FD920974F0
+        for <r.saegusa@kohoku-seiki.example.jp>; Fri, 29 Aug 2025 17:50:43 +0900 (JST)
+Message-ID: <8932373b001c$8220b3fb$e5c76b2a$@kohoku-seiki.example.jp>
+Date: Fri, 29 Aug 2025 17:50:38 +0900
+From: =?UTF-8?B?5a6u5LiLIOW9qQ==?= <a.miyashita@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?OOaciOW6piDmnKrmiZXoqIjkuIrjga7norroqo0=?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/08/29(金) 17:50
 From：宮下 彩
@@ -107,6 +216,18 @@ CC：
 
 ---
 
+```
+Received: from KHS-PC-0610 ([10.0.21.10])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 678C83D3C0
+        for <keiri@kohoku-seiki.example.jp>; Mon, 1 Sep 2025 09:05:09 +0900 (JST)
+Message-ID: <54cb0f6dfb2d$b241c397$07ec71a0$@kohoku-seiki.example.jp>
+Date: Mon, 1 Sep 2025 09:05:06 +0900
+From: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+To: <keiri@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5Lit6ZaT5rG6566X44Gu44K544Kx44K444Ol44O844Or?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/09/01(月) 09:05
 From：堀 正人
 To：経理部
@@ -119,6 +240,19 @@ CC：
 
 ---
 
+```
+Received: from mx01.rinkai-tax.example.jp (mx01.rinkai-tax.example.jp [203.0.113.45])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPS id C6BF58FDD2
+        for <r.saegusa@kohoku-seiki.example.jp>; Fri, 5 Sep 2025 11:30:24 +0900 (JST)
+Message-ID: <6e7da914e81d$57c916b4$071518b4$@rinkai-tax.example.jp>
+Date: Fri, 5 Sep 2025 11:30:21 +0900
+From: =?UTF-8?B?5bCP55SwIOaBreW5sw==?= <k.oda@rinkai-tax.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Cc: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5Lit6ZaT55Sz5ZGK44Gr44Gk44GE44Gm?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/09/05(金) 11:30
 From：小田 恭平 <k.oda@rinkai-tax.example.jp>
 To：三枝 遼
@@ -129,6 +263,18 @@ CC：堀 正人
 中間申告は前期実績による予定申告で差し支えないと考えます。期限は12月1日（11月30日が日曜日のため）です。10月下旬に一度お打合せをお願いします。
 
 ---
+
+```
+Received: from smtp.towa-bs.example.jp (smtp.towa-bs.example.jp [198.51.100.23])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPS id 046231C5FF
+        for <r.saegusa@kohoku-seiki.example.jp>; Wed, 10 Sep 2025 14:03:05 +0900 (JST)
+Message-ID: <f01fe15005da$84f459d9$7f89134a$@towa-bs.example.jp>
+Date: Wed, 10 Sep 2025 14:03:01 +0900
+From: =?UTF-8?B?5p2x5ZKM44OT44K444ON44K544K144O844OT44K55qCq5byP5Lya56S+IOiri+axguabuOS/gg==?= <seikyu@towa-bs.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?44CQ5p2x5ZKM44OT44K444ON44K544K144O844OT44K544CROeaciOWIhuOBlOiri+axguabuOOBrumAgeS7mA==?=
+X-Mailer: TBS-Billing Mailer 3.2
+```
 
 日時：2025/09/10(水) 14:03
 From：東和ビジネスサービス株式会社 請求書係 <seikyu@towa-bs.example.jp>
@@ -141,6 +287,18 @@ CC：
 
 ---
 
+```
+Received: from KHS-PC-0612 ([10.0.21.12])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id A6D41ACE06
+        for <all-staff@kohoku-seiki.example.jp>; Tue, 16 Sep 2025 10:00:03 +0900 (JST)
+Message-ID: <dba07048af44$bb717317$97ddde05$@kohoku-seiki.example.jp>
+Date: Tue, 16 Sep 2025 10:00:00 +0900
+From: =?UTF-8?B?5Lit5Y6fIOe+jue0gA==?= <m.nakahara@kohoku-seiki.example.jp>
+To: <all-staff@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5a6a5pyf5YGl5bq36Ki65pat44Gu5pel56iL44Gr44Gk44GE44Gm?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/09/16(火) 10:00
 From：中原 美紀
 To：全社員
@@ -151,6 +309,19 @@ CC：
 総務部 中原
 
 ---
+
+```
+Received: from KHS-PC-0633 ([10.0.21.33])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 59F066D317
+        for <keiri@kohoku-seiki.example.jp>; Fri, 19 Sep 2025 10:10:11 +0900 (JST)
+Message-ID: <d09401dd1c52$ebcf92e5$5fdccbba$@kohoku-seiki.example.jp>
+Date: Fri, 19 Sep 2025 10:10:09 +0900
+From: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+To: <keiri@kohoku-seiki.example.jp>
+Cc: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5Lit6ZaT5rG6566X44Gu5L2c5qWt5YiG5ouF?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/09/19(金) 10:10
 From：三枝 遼
@@ -164,6 +335,18 @@ CC：堀 正人
 
 ---
 
+```
+Received: from KHS-PC-0633 ([10.0.21.33])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 1AC92B812F
+        for <m.hori@kohoku-seiki.example.jp>; Mon, 22 Sep 2025 16:20:08 +0900 (JST)
+Message-ID: <96b059edb87f$7fdc1ec7$a7d91431$@kohoku-seiki.example.jp>
+Date: Mon, 22 Sep 2025 16:20:03 +0900
+From: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?OeaciDI25pel5pSv5omV5LqI5a6a?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/09/22(月) 16:20
 From：三枝 遼
 To：堀 正人
@@ -175,6 +358,18 @@ CC：
 三枝
 
 ---
+
+```
+Received: from KHS-PC-0634 ([10.0.21.34])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 1F560EFE90
+        for <r.saegusa@kohoku-seiki.example.jp>; Wed, 24 Sep 2025 18:15:04 +0900 (JST)
+Message-ID: <fbd149293621$2c7ba3f5$45636b7a$@kohoku-seiki.example.jp>
+Date: Wed, 24 Sep 2025 18:15:00 +0900
+From: =?UTF-8?B?5a6u5LiLIOW9qQ==?= <a.miyashita@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5Zu65a6a6LOH55Sj44Gu54++54mp56K66KqN?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/09/24(水) 18:15
 From：宮下 彩
@@ -188,6 +383,18 @@ CC：
 
 ---
 
+```
+Received: from KHS-PC-0610 ([10.0.21.10])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id 93BC7C0245
+        for <r.saegusa@kohoku-seiki.example.jp>; Fri, 26 Sep 2025 14:22:21 +0900 (JST)
+Message-ID: <d6fece88948b$54145489$6b636390$@kohoku-seiki.example.jp>
+Date: Fri, 26 Sep 2025 14:22:16 +0900
+From: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?UmU6IDnmnIgyNuaXpeaUr+aJleS6iOWumg==?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/09/26(金) 14:22
 From：堀 正人
 To：三枝 遼
@@ -198,6 +405,19 @@ CC：
 堀
 
 ---
+
+```
+Received: from KHS-PC-0611 ([10.0.21.11])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id E178DFD392
+        for <r.saegusa@kohoku-seiki.example.jp>; Fri, 26 Sep 2025 18:42:40 +0900 (JST)
+Message-ID: <991ce137a4f9$45e34882$c2b73f2d$@kohoku-seiki.example.jp>
+Date: Fri, 26 Sep 2025 18:42:36 +0900
+From: =?UTF-8?B?5bed56uvIOa1qeS4gA==?= <k.kawabata@kohoku-seiki.example.jp>
+To: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>, =?UTF-8?B?54mH5bGxIOS6rg==?= <r.katayama@kohoku-seiki.example.jp>, =?UTF-8?B?5bCP5rGgIOaWh+mbhA==?= <f.koike@kohoku-seiki.example.jp>, =?UTF-8?B?6KW/5p2RIOW6t+W8mA==?= <y.nishimura@kohoku-seiki.example.jp>, =?UTF-8?B?5ZCJ5bKhIOebtOaouQ==?= <n.yoshioka@kohoku-seiki.example.jp>, =?UTF-8?B?5YaF55SwIOWSjOW9pg==?= <k.uchida@kohoku-seiki.example.jp>
+Cc: =?UTF-8?B?5LiJ5p6dIOmBvA==?= <r.saegusa@kohoku-seiki.example.jp>, =?UTF-8?B?5Lit5Y6fIOe+jue0gA==?= <m.nakahara@kohoku-seiki.example.jp>, =?UTF-8?B?5YmN5bedIOaLk+S5nw==?= <t.maekawa@kohoku-seiki.example.jp>, =?UTF-8?B?5Z2C5Y+jIOWtpg==?= <m.sakaguchi@kohoku-seiki.example.jp>, =?UTF-8?B?6YeO5p2RIOengOaouQ==?= <h.nomura@kohoku-seiki.example.jp>, =?UTF-8?B?5bmz55SwIOaBtQ==?= <m.hirata@kohoku-seiki.example.jp>, =?UTF-8?B?5LuK5LqVIOiBoQ==?= <s.imai@kohoku-seiki.example.jp>, =?UTF-8?B?5LqV5LiKIOWJmw==?= <t.inoue@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5qWt5YuZ5YiG5o6M6KaP56iLIOWIpeihqDLvvIjmsbroo4HmqKnpmZDln7rmupbvvInjga7mlLnlrprjgavjgaTjgYTjgaY=?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/09/26(金) 18:42
 From：川端 浩一
@@ -221,6 +441,18 @@ CC：三枝 遼; 中原 美紀; 前川 拓也; 坂口 学; 野村 秀樹; 平田
 
 ---
 
+```
+Received: from KHS-PC-0635 ([10.0.21.35])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id B3ED3F9A92
+        for <keiri@kohoku-seiki.example.jp>; Mon, 29 Sep 2025 19:30:46 +0900 (JST)
+Message-ID: <81ec57f3f740$f75e1bd2$e9e0078b$@kohoku-seiki.example.jp>
+Date: Mon, 29 Sep 2025 19:30:41 +0900
+From: =?UTF-8?B?5qOu55SwIOWBpeWQvg==?= <k.morita@kohoku-seiki.example.jp>
+To: <keiri@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5Lit6ZaT57eg44KBIOmAsuaNl++8iDkvMjnvvIk=?=
+X-Mailer: Microsoft Outlook 16.0
+```
+
 日時：2025/09/29(月) 19:30
 From：森田 健吾
 To：経理部
@@ -232,6 +464,18 @@ CC：
 森田
 
 ---
+
+```
+Received: from KHS-PC-0610 ([10.0.21.10])
+        by mail01.kohoku-seiki.example.jp (10.0.1.25) with ESMTPSA id B19B37B770
+        for <keiri@kohoku-seiki.example.jp>; Tue, 30 Sep 2025 17:45:29 +0900 (JST)
+Message-ID: <5cb83499dbf9$6f06c40d$72a85fe5$@kohoku-seiki.example.jp>
+Date: Tue, 30 Sep 2025 17:45:26 +0900
+From: =?UTF-8?B?5aCAIOato+S6ug==?= <m.hori@kohoku-seiki.example.jp>
+To: <keiri@kohoku-seiki.example.jp>
+Subject: =?UTF-8?B?5Lit6ZaT57eg44KB44Gr44Gk44GE44Gm?=
+X-Mailer: Microsoft Outlook 16.0
+```
 
 日時：2025/09/30(火) 17:45
 From：堀 正人
