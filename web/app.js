@@ -318,7 +318,7 @@ $('tabs').addEventListener('click', (e) => e.target.dataset.tab && switchTab(e.t
 
 $('nextPhase').addEventListener('click', () => {
   const next = S.phases.find((p) => p.id === S.phase + 1);
-  confirmModal(`「${next.name}」に進みますか？ 段階は戻せません。\n\n${next.description}`, async () => {
+  confirmModal(`「${next.name}」に進みますか？ 段階は戻せません。\n\n${next.description}\n\nこれまでに届いた資料は、進んだあともそのまま読めますし、AIに渡すこともできます。`, async () => {
     render(await api('POST', '/api/phase/next'));
   });
 });
