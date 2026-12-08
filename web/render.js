@@ -36,7 +36,8 @@ function stamp(desc) {
   const shape = /日付印|角印/.test(desc) ? 'rect' : 'round';
   const chipped = /欠け/.test(desc) ? ' chipped' : '';
   const vertical = shape === 'round' && [...name].length <= 3 ? ' vertical' : '';
-  return `<span class="inkan ${shape}${chipped}${vertical}" style="--tilt:${tilt(desc)}deg" title="${esc(desc)}" role="img" aria-label="${esc(desc)}">${esc(name)}</span>`;
+  const long = shape === 'round' && [...name].length >= 3 ? ' long' : '';
+  return `<span class="inkan ${shape}${chipped}${vertical}${long}" style="--tilt:${tilt(desc)}deg" title="${esc(desc)}" role="img" aria-label="${esc(desc)}">${esc(name)}</span>`;
 }
 
 // 「小松　誠　（印）」のように、印の直前の姓を印影の文字にする

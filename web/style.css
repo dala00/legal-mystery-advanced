@@ -238,6 +238,8 @@ body {
 }
 .inkan.round { width: 2.5em; height: 2.5em; border-radius: 50%; font-size: 16px; letter-spacing: 0; }
 .inkan.round.vertical { writing-mode: vertical-rl; }
+/* 3 文字の姓は、印の大きさ（40px）を変えずに文字だけ小さくする */
+.inkan.round.long { font-size: 11px; width: 40px; height: 40px; letter-spacing: -0.05em; }
 .inkan.rect { padding: 3px 8px; border-radius: 4px; font-size: 12px; border-width: 1.5px; }
 .inkan.chipped::after {
   content: ""; position: absolute; top: -4px; right: 3px; width: 9px; height: 7px;
