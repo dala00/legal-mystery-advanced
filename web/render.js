@@ -177,6 +177,7 @@ function decorate(sheet) {
   }
   for (const td of sheet.querySelectorAll('td')) {
     if (td.querySelector('.slash')) td.classList.add('slashed');
+    if (td.textContent.trim().length > 10) td.classList.add('wrap');
   }
   // 新聞記事：最初の段落が紙名と日付、次が見出し
   if (sheet.parentElement.classList.contains('layout-news')) {

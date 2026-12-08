@@ -277,7 +277,11 @@ td.slashed { background: linear-gradient(to top right, transparent calc(50% - 1p
 
 /* 明細・ログ・台帳：システムから出力した帳票 */
 .layout-ledger .sheet { font-family: "Noto Sans JP", sans-serif; font-size: 14px; line-height: 1.7; }
-.layout-ledger .sheet table { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.layout-ledger .sheet table { font-size: 13px; font-variant-numeric: tabular-nums; }
+/* 日付や金額などの短いセルは折り返さず、長い文のセル（備考・事由など）だけ折り返す（.wrap は render.js が付ける） */
+.layout-ledger .sheet th, .layout-ledger .sheet td { white-space: nowrap; }
+.layout-ledger .sheet td.wrap { white-space: normal; min-width: 7em; }
+.layout-ledger .sheet th, .layout-ledger .sheet td { padding: 4px 7px; }
 .layout-ledger .sheet th { background: #e4e9ee; }
 .layout-ledger .sheet tbody tr:nth-child(even) td { background: #f4f6f8; }
 .layout-ledger .sheet pre, .layout-ledger .sheet code { font-family: "Consolas", "Menlo", monospace; }
