@@ -179,27 +179,129 @@ body {
 .kind-pop dt { color: var(--muted); font-size: 13px; margin-top: 6px; }
 .kind-pop dd { margin: 0; }
 .doc-id { font-weight: 700; font-size: 18px; }
+/* ---- 資料の紙 ----
+   紙はテーマに関係なく白い紙。周りの画面だけがライト／ダークになる */
 .paper {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 36px 44px;
+  --sheet: #fdfcf8;
+  --sheet-ink: #26241f;
+  --sheet-muted: #77716a;
+  --sheet-line: #cfc9bc;
+  --sheet-tint: #f1ede4;
+  --shu: #c8312b;          /* 朱肉 */
+  --pen: #1f3f8f;          /* 青インクのボールペン */
+  --redpen: #b3322b;
   font-family: "Noto Serif JP", serif;
   line-height: 1.9;
-  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.paper-label { color: var(--muted); font-size: 13px; margin: 0 0 6px; font-family: "Noto Sans JP", sans-serif; }
+.transcription-note { color: var(--muted); font-size: 13px; margin: 0 0 12px; font-family: "Noto Sans JP", sans-serif; line-height: 1.6; }
+.sheet {
+  background: var(--sheet);
+  color: var(--sheet-ink);
+  padding: 48px 56px;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px rgb(0 0 0 / 0.18);
   overflow-x: auto;
 }
-.paper h1, .paper h2, .paper h3 { line-height: 1.5; }
-.paper h1 { font-size: 22px; }
-.paper h2 { font-size: 19px; }
-.paper h3 { font-size: 17px; }
-.paper table { border-collapse: collapse; font-size: 15px; margin: 12px 0; font-family: "Noto Sans JP", sans-serif; line-height: 1.5; }
-.paper th, .paper td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; }
-.paper th { background: var(--sel); }
-.paper pre { background: var(--sel); padding: 12px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
-.paper code { font-size: 14px; }
-.paper blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid var(--line); color: var(--muted); }
-.paper hr { border: none; border-top: 1px dashed var(--line); margin: 24px 0; }
+.sheet h1, .sheet h2, .sheet h3 { line-height: 1.5; }
+.sheet h1 { font-size: 22px; }
+.sheet h2 { font-size: 19px; }
+.sheet h3 { font-size: 17px; }
+.sheet table { border-collapse: collapse; font-size: 15px; margin: 12px 0; line-height: 1.6; }
+.sheet th, .sheet td { border: 1px solid var(--sheet-line); padding: 5px 10px; vertical-align: top; }
+.sheet th { background: var(--sheet-tint); font-weight: 600; }
+.sheet pre { background: var(--sheet-tint); padding: 12px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+.sheet code { font-size: 14px; }
+.sheet blockquote { margin: 12px 0; padding-left: 14px; border-left: 3px solid var(--sheet-line); color: var(--sheet-muted); }
+.sheet hr { border: none; border-top: 1px solid var(--sheet-line); margin: 24px 0; }
+.sheet .doc-title { text-align: center; font-size: 22px; font-weight: 700; letter-spacing: 0.3em; margin: 4px 0 28px; }
+.sheet .anno { color: var(--sheet-muted); font-family: "Noto Sans JP", sans-serif; font-size: 0.85em; }
+@media (max-width: 800px) { .sheet { padding: 28px 20px; } }
+
+/* 書き起こしのまま見るとき（AI に渡るテキストと同じ） */
+.paper.layout-raw {
+  background: var(--paper); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 4px; padding: 36px 44px; overflow-x: auto;
+}
+.layout-raw table { border-collapse: collapse; font-size: 15px; margin: 12px 0; font-family: "Noto Sans JP", sans-serif; line-height: 1.5; }
+.layout-raw th, .layout-raw td { border: 1px solid var(--line); padding: 4px 8px; vertical-align: top; }
+.layout-raw th { background: var(--sel); }
+.layout-raw hr { border: none; border-top: 1px dashed var(--line); margin: 24px 0; }
+
+/* 印影 */
+.inkan {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--shu); border: 2px solid var(--shu);
+  font-family: "Noto Serif JP", serif; font-weight: 700; line-height: 1;
+  transform: rotate(var(--tilt, 0deg)); opacity: 0.82; mix-blend-mode: multiply;
+  vertical-align: middle; margin: 0 4px; white-space: nowrap; cursor: help;
+}
+.inkan.round { width: 2.5em; height: 2.5em; border-radius: 50%; font-size: 16px; letter-spacing: 0; }
+.inkan.round.vertical { writing-mode: vertical-rl; }
+.inkan.rect { padding: 3px 8px; border-radius: 4px; font-size: 12px; border-width: 1.5px; }
+.inkan.chipped::after {
+  content: ""; position: absolute; top: -4px; right: 3px; width: 9px; height: 7px;
+  background: var(--sheet); border-radius: 45% 55% 40% 60%;
+}
+.inkan.finger {
+  width: 1.6em; height: 2.1em; border: none; border-radius: 48% 48% 44% 44%;
+  background: repeating-radial-gradient(ellipse at 50% 60%, var(--shu) 0 1.5px, transparent 1.5px 3.5px);
+  opacity: 0.7;
+}
+
+/* 手書き・欄外・抹消・斜線・スタンプ */
+.hw { font-family: "Yomogi", cursive; color: var(--pen); font-size: 1.08em; }
+.margin-note {
+  display: inline-block; font-family: "Yomogi", cursive; color: var(--redpen);
+  transform: rotate(-1.5deg); padding: 0 4px; border-left: 2px solid currentColor;
+}
+.erased {
+  display: inline-block; width: 4em; height: 0.9em; vertical-align: middle;
+  background: repeating-linear-gradient(-12deg, transparent 0 3px, var(--sheet-ink) 3px 4.5px);
+  opacity: 0.75; border-radius: 2px;
+}
+.stamp-table td { text-align: center; vertical-align: middle; height: 72px; min-width: 88px; }
+td.slashed { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--sheet-ink) 50%, transparent calc(50% + 1px)); }
+.slash { display: none; }
+.sticker {
+  display: inline-block; padding: 6px 12px; border-radius: 12px; font-size: 12px;
+  background: #ffe7a3; color: #6b5200; font-family: "Noto Sans JP", sans-serif;
+}
+
+/* 供述調書：役所の書式 */
+.layout-statement .sheet { font-size: 16px; line-height: 2.1; }
+.layout-statement .sheet p { margin: 0 0 0.9em; }
+.layout-statement .sheet .signature { text-align: right; }
+
+/* 稟議書：罫線の様式 */
+.layout-ringi .sheet table { width: 100%; font-family: "Noto Sans JP", sans-serif; }
+.layout-ringi .sheet th, .layout-ringi .sheet td { border-color: #8f897d; }
+.layout-ringi .sheet td:first-child:not(.stamp-table td) { background: var(--sheet-tint); width: 9em; white-space: nowrap; }
+.layout-ringi .sheet .stamp-table th { width: 25%; }
+
+/* 接見メモ・被疑者ノート：罫線のノートに手書き */
+.layout-memo .sheet {
+  --rule: 32px;
+  font-family: "Yomogi", cursive; color: var(--pen); font-size: 17px; line-height: var(--rule);
+  background:
+    linear-gradient(to right, transparent 40px, #e8a3a3 40px 41px, transparent 41px),
+    repeating-linear-gradient(to bottom, var(--sheet) 0 calc(var(--rule) - 1px), #bfd3ea calc(var(--rule) - 1px) var(--rule));
+  background-color: var(--sheet);
+  padding: 32px 40px 32px 64px;
+}
+.layout-memo .sheet p { margin: 0 0 var(--rule); }
+.layout-memo .sheet hr { border-top-color: #bfd3ea; }
+.layout-memo .sheet .hw { font-size: 1em; }
+
+/* メッセージ履歴：チャット画面を印刷したもの */
+.layout-chat .sheet { background: #eef1f4; font-family: "Noto Sans JP", sans-serif; line-height: 1.6; padding: 32px 28px; }
+.chat-date { text-align: center; margin: 18px 0 10px; font-size: 12px; color: #5f6873; }
+.chat-row { display: flex; align-items: flex-end; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+.chat-row.mine { flex-direction: row-reverse; }
+.chat-name { width: 100%; font-size: 12px; color: #5f6873; margin-bottom: -2px; }
+.chat-bubble { max-width: 70%; padding: 8px 12px; border-radius: 16px; background: #fff; color: #1d232a; box-shadow: 0 1px 1px rgb(0 0 0 / 0.08); }
+.chat-row.mine .chat-bubble { background: #a7e08b; }
+.chat-time { font-size: 11px; color: #7b8590; }
 
 #notes {
   width: 100%; height: calc(100% - 40px); min-height: 300px;

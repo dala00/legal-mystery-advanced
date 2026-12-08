@@ -1,4 +1,5 @@
 import { marked } from '/vendor/marked.esm.js';
+import { renderDoc } from '/render.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -122,8 +123,22 @@ async function showDoc(id) {
     docCache.set(id, r.text ?? '');
   }
   if (selectedId !== id) return;
-  $('docBody').innerHTML = marked.parse(docCache.get(id), { breaks: true });
+  renderBody();
   $('doc').parentElement.scrollTop = 0;
+}
+
+// 紙の見た目で描くか、AI に渡るのと同じ書き起こしテキストのまま見せるか
+function renderBody() {
+  const d = S.docs.find((x) => x.id === selectedId);
+  const text = docCache.get(selectedId);
+  if (!d || text == null) return;
+  const body = $('docBody');
+  if ($('rawText').checked) {
+    body.className = 'paper layout-raw';
+    body.innerHTML = marked.parse(text, { breaks: true });
+  } else {
+    renderDoc(body, text, d.kind, marked);
+  }
 }
 
 function renderDocHead() {
@@ -287,6 +302,15 @@ $('doclist').addEventListener('click', (e) => {
 });
 
 $('docEnabled').addEventListener('change', (e) => setEnabled([selectedId], e.target.checked));
+try {
+  $('rawText').checked = localStorage.getItem('rawText') === '1';
+} catch {}
+$('rawText').addEventListener('change', (e) => {
+  try {
+    localStorage.setItem('rawText', e.target.checked ? '1' : '0');
+  } catch {}
+  renderBody();
+});
 $('search').addEventListener('input', renderList);
 $('category').addEventListener('change', renderList);
 $('onlyEnabled').addEventListener('change', renderList);

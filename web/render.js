@@ -1,0 +1,121 @@
+// 資料の Markdown を、書類の種類に合わせた「紙」として描く。
+// 正本（AI に渡すテキスト）は書き起こしの注記（〔印影：…〕〔手書き〕〔斜線〕など）を含んだまま変えない。
+// ここではその注記を読み取って、印影・手書き・斜線などの見た目に置き換えるだけで、見た目にしかない情報は足さない。
+
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+// 資料の種類 → 紙の様式
+const LAYOUTS = {
+  供述調書: 'statement',
+  弁解録取書: 'statement',
+  身上調書: 'statement',
+  稟議書: 'ringi',
+  メッセージ履歴: 'chat',
+  接見メモ: 'memo',
+  被疑者ノート: 'memo',
+};
+
+// 同じ印でも少しずつ傾きを変える（毎回同じ角度になるよう、文字列から決める）
+function tilt(s) {
+  let h = 0;
+  for (const c of s) h = (h * 31 + c.codePointAt(0)) % 997;
+  return (h % 13) - 6;
+}
+
+function stamp(desc) {
+  const name = desc.match(/『([^』]+)』/)?.[1] ?? '印';
+  const shape = /日付印|角印/.test(desc) ? 'rect' : 'round';
+  const chipped = /欠け/.test(desc) ? ' chipped' : '';
+  const vertical = shape === 'round' && [...name].length <= 3 ? ' vertical' : '';
+  return `<span class="inkan ${shape}${chipped}${vertical}" style="--tilt:${tilt(desc)}deg" title="${esc(desc)}" role="img" aria-label="${esc(desc)}">${esc(name)}</span>`;
+}
+
+// 「小松　誠　（印）」のように、印の直前の姓を印影の文字にする
+function sealAfterName(line, marker) {
+  const before = line.slice(0, line.indexOf(marker)).trim().split(/[\s　]+/);
+  const surname = before.length >= 2 && /^[\p{Script=Han}々]{1,3}$/u.test(before.at(-2)) && /^[\p{Script=Han}々]{1,3}$/u.test(before.at(-1)) ? before.at(-2) : '印';
+  return stamp(`印『${surname}』`);
+}
+
+// 書き起こしの注記を見た目に置き換える（Markdown の段階で、行・表のセル単位で）
+function inline(md) {
+  return md
+    .split('\n')
+    .map((line) => {
+      for (const m of ['（印）', '〔印〕', '㊞']) if (line.includes(m)) line = line.replace(m, sealAfterName(line, m));
+      return line
+        .replace(/〔印影：([^〕]*)〕/g, (_, d) => stamp(`印影：${d}`))
+        .replace(/（指印）/g, '<span class="inkan finger" title="指印" role="img" aria-label="指印"></span>')
+        .replace(/〔斜線〕/g, '<span class="slash" title="斜線" role="img" aria-label="斜線"></span>')
+        .replace(/〔抹消〕/g, '<span class="erased" title="線で消した部分" role="img" aria-label="線で消した部分"></span>')
+        .replace(/〔手書き〕([^|\n]*)/g, (_, t) => `<span class="hw">${t}</span>`)
+        .replace(/〔(欄外[^〕]*)〕([^|\n]*)/g, (_, k, t) => `<span class="margin-note" title="${esc(k)}">${t || esc(k)}</span>`)
+        .replace(/［スタンプ］/g, '<span class="sticker">スタンプ</span>')
+        .replace(/〔([^〕]+)〕/g, (_, t) => `<span class="anno">〔${esc(t)}〕</span>`);
+    })
+    .join('\n');
+}
+
+// メッセージ履歴：「2025/09/25（木）」の日付行と「19:52　遼：本文」の行を、チャット画面の印刷のように並べる
+// 但し書きにある「相手の表示名」（other）を左側、それ以外（端末の持ち主）を右側に置く
+function chat(md, marked, other) {
+  const out = [];
+  let rest = [];
+  const flush = () => rest.length && (out.push(marked.parse(inline(rest.join('\n')), { breaks: true })), (rest = []));
+  for (const line of md.split('\n')) {
+    const date = line.match(/^(\d{4}\/\d{2}\/\d{2}（.）)\s*$/);
+    const msg = line.match(/^(\d{1,2}:\d{2})[\s　]+([^：]+)：(.*)$/);
+    if (line.trim() === '---') continue;
+    if (date) {
+      flush();
+      out.push(`<div class="chat-date">${esc(date[1])}</div>`);
+    } else if (msg) {
+      flush();
+      const [, time, who, body] = msg;
+      const mine = other ? who !== other : false;
+      out.push(`<div class="chat-row ${mine ? 'mine' : 'theirs'}">
+        ${mine ? '' : `<span class="chat-name">${esc(who)}</span>`}
+        <span class="chat-bubble">${inline(esc(body))}</span><span class="chat-time">${esc(time)}</span></div>`);
+    } else {
+      rest.push(line);
+    }
+  }
+  flush();
+  return out.join('\n');
+}
+
+// 先頭の「【証拠番号】題名」と書き起こしの但し書きを、紙の外の見出しに分ける
+function splitHeader(md) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const title = lines[0].startsWith('【') ? lines.shift() : '';
+  while (lines[0]?.trim() === '') lines.shift();
+  const note = /^（※?.*(書き起こ|テキストに起こ|書き写|写したもの)/.test(lines[0] ?? '') ? lines.shift() : '';
+  return { title, note, body: lines.join('\n') };
+}
+
+export function renderDoc(el, md, kind, marked) {
+  const layout = LAYOUTS[kind] ?? 'plain';
+  const { title, note, body } = splitHeader(md);
+  const other = md.match(/相手の表示名は「([^」]+)」/)?.[1];
+  const html = layout === 'chat' ? chat(body, marked, other) : marked.parse(inline(body), { breaks: true });
+  el.className = `paper layout-${layout}`;
+  el.innerHTML = `${title ? `<div class="paper-label">${esc(title)}</div>` : ''}
+    ${note ? `<p class="transcription-note">${esc(note)}</p>` : ''}
+    <div class="sheet">${html}</div>`;
+  decorate(el.querySelector('.sheet'));
+}
+
+// 描いたあとの仕上げ：表題の中央寄せ、署名欄の右寄せ、印の欄の表の体裁
+function decorate(sheet) {
+  for (const p of sheet.querySelectorAll('p')) {
+    const t = p.textContent.trim();
+    if (/^[\p{Script=Han}ぁ-んァ-ヶ](　[\p{Script=Han}ぁ-んァ-ヶ]){2,}$/u.test(t)) p.classList.add('doc-title');
+    if (p.querySelector('.inkan.finger') || /^前同日/.test(t)) p.classList.add('signature');
+  }
+  for (const table of sheet.querySelectorAll('table')) {
+    if (table.querySelector('.inkan, .slash')) table.classList.add('stamp-table');
+  }
+  for (const td of sheet.querySelectorAll('td')) {
+    if (td.querySelector('.slash')) td.classList.add('slashed');
+  }
+}
