@@ -47,6 +47,40 @@ function sealAfterName(line, marker) {
   return stamp(`印『${surname}』`);
 }
 
+// メッセージのスタンプ：オリジナルの「おもち」のキャラクター。
+// 書き起こし［スタンプ：絵柄］の説明から、ポーズ（なでる／両手を上げる／ほほえむ）と「」内の文字を拾って描く
+function sticker(desc) {
+  const caption = desc.match(/「([^」]+)」/)?.[1] ?? '';
+  const pose = /なで|よしよし/.test(desc) ? 'pat' : /両手|やった|ばんざい/.test(desc) ? 'cheer' : 'smile';
+  const ink = '#5b4636';
+  const eyes =
+    pose === 'smile'
+      ? `<circle cx="47" cy="78" r="3.2" fill="${ink}"/><circle cx="73" cy="78" r="3.2" fill="${ink}"/>`
+      : `<path d="M41 79 q6 -7 12 0 M67 79 q6 -7 12 0" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+  const extra = {
+    // 頭の上から手がのびて、なでている
+    pat: `<path d="M118 22 C104 26 92 34 80 40" fill="none" stroke="${ink}" stroke-width="12" stroke-linecap="round"/>
+          <path d="M118 22 C104 26 92 34 80 40" fill="none" stroke="#fff3dc" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="70" cy="44" rx="13" ry="9" fill="#fff3dc" stroke="${ink}" stroke-width="2.5" transform="rotate(-18 70 44)"/>
+          <path d="M88 34 l8 -4 M90 44 l9 0 M86 26 l5 -7" stroke="#e2574c" stroke-width="2.5" stroke-linecap="round"/>`,
+    // 両手を上げて、まわりがきらきら
+    cheer: `<path d="M26 84 L10 50 M94 84 L110 50" fill="none" stroke="${ink}" stroke-width="11" stroke-linecap="round"/>
+            <path d="M26 84 L10 50 M94 84 L110 50" fill="none" stroke="#fffaf0" stroke-width="6" stroke-linecap="round"/>
+            <path d="M14 30 l3 7 l7 3 l-7 3 l-3 7 l-3 -7 l-7 -3 l7 -3z M104 26 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z" fill="#f4b740"/>`,
+    smile: '',
+  }[pose];
+  const mouth = pose === 'cheer' ? `<path d="M53 88 q7 9 14 0z" fill="#e2574c" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>` : `<path d="M54 87 q3 4 6 0 q3 4 6 0" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`;
+  return `<span class="sticker" role="img" aria-label="${esc(`スタンプ：${desc}`)}" title="${esc(desc)}">
+    <svg viewBox="0 0 120 120" width="112" height="112" aria-hidden="true">
+      ${pose === 'cheer' ? extra : ''}
+      <path d="M18 92 C14 66 34 50 60 50 C86 50 106 66 102 92 C99 108 80 112 60 112 C40 112 21 108 18 92Z" fill="#fffaf0" stroke="${ink}" stroke-width="3"/>
+      <ellipse cx="38" cy="90" rx="7" ry="4.5" fill="#f7b4b4" opacity=".8"/><ellipse cx="82" cy="90" rx="7" ry="4.5" fill="#f7b4b4" opacity=".8"/>
+      ${eyes}${mouth}
+      ${pose === 'pat' ? extra : ''}
+      ${caption ? `<text x="${pose === 'pat' ? 42 : 60}" y="${pose === 'cheer' ? 24 : 26}" text-anchor="middle" font-family="Yomogi, sans-serif" font-size="19" font-weight="700" fill="#e2574c" stroke="#fff" stroke-width="4" paint-order="stroke">${esc(caption)}</text>` : ''}
+    </svg></span>`;
+}
+
 // 書き起こしの注記を見た目に置き換える（Markdown の段階で、行・表のセル単位で）
 function inline(md) {
   return md
@@ -60,7 +94,7 @@ function inline(md) {
         .replace(/〔抹消〕/g, '<span class="erased" title="線で消した部分" role="img" aria-label="線で消した部分"></span>')
         .replace(/〔手書き〕([^|\n]*)/g, (_, t) => `<span class="hw">${t}</span>`)
         .replace(/〔(欄外[^〕]*)〕([^|\n]*)/g, (_, k, t) => `<span class="margin-note" title="${esc(k)}">${t || esc(k)}</span>`)
-        .replace(/［スタンプ］/g, '<span class="sticker">スタンプ</span>')
+        .replace(/［スタンプ(?:：([^］]*))?］/g, (_, d) => sticker(d ?? ''))
         .replace(/〔([^〕]+)〕/g, (_, t) => `<span class="anno">〔${esc(t)}〕</span>`);
     })
     .join('\n');
@@ -85,7 +119,7 @@ function chat(md, marked, other) {
       const mine = other ? who !== other : false;
       out.push(`<div class="chat-row ${mine ? 'mine' : 'theirs'}">
         ${mine ? '' : `<span class="chat-name">${esc(who)}</span>`}
-        <span class="chat-bubble">${inline(esc(body))}</span><span class="chat-time">${esc(time)}</span></div>`);
+        <span class="${/^［スタンプ[^］]*］$/.test(body.trim()) ? 'chat-sticker' : 'chat-bubble'}">${inline(esc(body))}</span><span class="chat-time">${esc(time)}</span></div>`);
     } else {
       rest.push(line);
     }

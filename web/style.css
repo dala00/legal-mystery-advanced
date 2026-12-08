@@ -265,10 +265,9 @@ body {
 .stamp-table td { text-align: center; vertical-align: middle; height: 72px; min-width: 88px; }
 td.slashed { background: linear-gradient(to top right, transparent calc(50% - 1px), var(--sheet-ink) 50%, transparent calc(50% + 1px)); }
 .slash { display: none; }
-.sticker {
-  display: inline-block; padding: 6px 12px; border-radius: 12px; font-size: 12px;
-  background: #ffe7a3; color: #6b5200; font-family: "Noto Sans JP", sans-serif;
-}
+.sticker { display: inline-block; line-height: 0; vertical-align: middle; }
+.sticker svg { display: block; }
+.chat-sticker { display: inline-block; }
 
 /* 供述調書：役所の書式 */
 .layout-statement .sheet { font-size: 16px; line-height: 2.1; }
