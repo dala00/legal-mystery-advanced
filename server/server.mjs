@@ -133,6 +133,13 @@ const MIME = {
 const STATIC = {
   '/vendor/marked.esm.js': path.join(ROOT, 'node_modules', 'marked', 'lib', 'marked.esm.js'),
 };
+// npm install を忘れると、画面が何も表示されないまま止まるので、起動時に知らせる
+for (const file of Object.values(STATIC)) {
+  if (!fs.existsSync(file)) {
+    console.error(`必要なファイルがありません：${file}\n先に npm install を実行してください。`);
+    process.exit(1);
+  }
+}
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
   res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' });
