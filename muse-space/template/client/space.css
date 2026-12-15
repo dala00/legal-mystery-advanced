@@ -1,0 +1,57 @@
+/* Muse スペース版の上書き。style.css（Claude Code 版の web/style.css を無改変でコピーしたもの）の後に読み込む */
+
+/* style.css は body に画面全体を任せているが、スペースでは mount 先の要素（.lm-root）が画面になる */
+.lm-root {
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans JP", system-ui, sans-serif;
+  font-size: 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+.lm-root [hidden] { display: none !important; }
+.lm-root .layout { grid-template-columns: minmax(300px, 440px) 1fr; }
+.lm-root .pane { overflow: hidden; }
+
+/* 一覧と本文の切り替え（幅の狭い画面でだけ出す） */
+.viewswitch { display: none; }
+
+@media (max-width: 800px) {
+  .lm-root .topbar { padding: 8px 12px; gap: 6px 10px; }
+  .lm-root .case-title { font-size: 16px; }
+  .lm-root .stepper { order: 3; flex-basis: 100%; }
+  .lm-root .stepper li { font-size: 13px; padding: 2px 8px; }
+  .lm-root .topbar .btn { margin-left: auto; padding: 5px 10px; font-size: 14px; }
+  .lm-root .banner { padding: 8px 12px; font-size: 14px; }
+
+  .viewswitch { display: flex; border-bottom: 1px solid var(--line); background: var(--panel); }
+  .viewswitch button {
+    flex: 1; font: inherit; font-size: 15px; padding: 8px; background: none; border: none; cursor: pointer;
+    color: var(--muted); border-bottom: 2px solid transparent;
+  }
+  .viewswitch button.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--accent); }
+
+  /* 一覧と本文を上下に分けず、どちらか一方を画面いっぱいに出す */
+  .lm-root .layout { grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .lm-root .pane { display: none; }
+  .lm-root.view-pane .pane { display: flex; }
+  .lm-root.view-pane .sidebar { display: none; }
+
+  .lm-root .item { grid-template-columns: 24px 56px 1fr auto; padding: 9px 10px; }
+  .lm-root .item input[type=checkbox] { width: 18px; height: 18px; }
+  .lm-root .desk-summary { flex-wrap: wrap; }
+  .lm-root .tabs { padding: 4px 8px 0; overflow-x: auto; }
+  .lm-root .tabs button { padding: 8px 10px; white-space: nowrap; }
+  .lm-root .tab { padding: 12px; }
+  .lm-root .doc-head { flex-wrap: wrap; }
+  .lm-root .doc-actions { flex-wrap: wrap; }
+  .lm-root .kind-pop { max-width: calc(100vw - 48px); }
+  .lm-root .paper { padding: 12px 8px; }
+  .lm-root .sheet { padding: 22px 14px; }
+  .lm-root .pleading { min-height: 55vh; }
+  .lm-root #notes { min-height: 55vh; }
+}

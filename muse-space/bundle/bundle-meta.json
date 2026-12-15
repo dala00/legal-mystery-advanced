@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "version": "655c746ca42e",
+  "docCount": 69,
+  "docsByPhase": {
+    "0": 2,
+    "1": 12,
+    "2": 24,
+    "3": 20,
+    "4": 11
+  },
+  "totalChars": 121814,
+  "totalCharsWithHeaders": 168706,
+  "deskLimit": 30000,
+  "files": {
+    "docs.bundle.txt": {
+      "bytes": 134045,
+      "sha256": "04d8e216ce03cb36066171a2bf126e53c3b4f4451366f676f05e34ef2686e6fd",
+      "plainSha256": "9d931ba59b3438b82d70399874e142400b42029f31f545732c1d3c9ca4347d94"
+    },
+    "judge.bundle.txt": {
+      "bytes": 6129,
+      "sha256": "68a5268d384bf91fcb23c02d746ea7fa0c120519df9ed47e8bc86006390759c8",
+      "plainSha256": "43b94f285cd58cfc3578f2915ea69c394431e1e723117138e11289703373a59e"
+    }
+  }
+}

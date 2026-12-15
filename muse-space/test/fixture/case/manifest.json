@@ -1,0 +1,134 @@
+{
+  "title": "テスト商店街りんご事件",
+  "caseNumber": "令和0年(テ)第1号",
+  "phases": [
+    {
+      "id": 0,
+      "name": "常設資料",
+      "description": "いつでも読める資料。"
+    },
+    {
+      "id": 1,
+      "name": "受任",
+      "date": "令和0年1月",
+      "description": "依頼を受けた段階。"
+    },
+    {
+      "id": 2,
+      "name": "証拠開示",
+      "date": "令和0年2月",
+      "description": "検察官の証拠が届く。"
+    },
+    {
+      "id": 3,
+      "name": "最終弁論",
+      "date": "令和0年3月",
+      "description": "最終弁論を書いて提出する。"
+    }
+  ],
+  "charges": [
+    {
+      "count": 1,
+      "date": "令和0年1月1日",
+      "amount": 3000,
+      "summary": "りんご3かごの数え間違い（ダミー）"
+    },
+    {
+      "count": 2,
+      "date": "令和0年1月2日",
+      "amount": 1500000,
+      "summary": "みかん5かごの数え間違い（ダミー）"
+    }
+  ],
+  "deskLimit": 1200,
+  "docs": [
+    {
+      "id": "法-01",
+      "file": "ho-01.md",
+      "phase": 0,
+      "category": "法令",
+      "kind": "法令",
+      "title": "テスト商店街 くだもの取引条例（抄）"
+    },
+    {
+      "id": "事-01",
+      "file": "ji-01.md",
+      "phase": 1,
+      "category": "接見メモ",
+      "kind": "接見メモ",
+      "title": "接見メモ（第1回）"
+    },
+    {
+      "id": "事-02",
+      "file": "ji-02.md",
+      "phase": 1,
+      "category": "預かり品",
+      "kind": "メッセージ履歴",
+      "title": "メッセージ履歴（店主と配達係）"
+    },
+    {
+      "id": "事-03",
+      "file": "ji-03.md",
+      "phase": 1,
+      "category": "報道",
+      "kind": "報道",
+      "title": "テスト日報の記事"
+    },
+    {
+      "id": "起訴状",
+      "file": "kiso.md",
+      "phase": 2,
+      "category": "手続書類",
+      "kind": "起訴状",
+      "title": "起訴状"
+    },
+    {
+      "id": "甲1",
+      "file": "kou-01.md",
+      "phase": 2,
+      "category": "書証",
+      "kind": "預金取引明細",
+      "title": "預金取引明細（テスト銀行）"
+    },
+    {
+      "id": "甲2",
+      "file": "kou-02.md",
+      "phase": 2,
+      "category": "会社資料",
+      "kind": "稟議書",
+      "title": "稟議書（りんご仕入れの件）"
+    },
+    {
+      "id": "甲3",
+      "file": "kou-03.md",
+      "phase": 2,
+      "category": "押収メール",
+      "kind": "メール",
+      "title": "メール（仕入れの連絡）"
+    },
+    {
+      "id": "乙1",
+      "file": "otsu-01.md",
+      "phase": 2,
+      "category": "供述調書",
+      "kind": "供述調書",
+      "title": "供述調書（店主）"
+    },
+    {
+      "id": "類-01",
+      "file": "rui-01.md",
+      "phase": 3,
+      "category": "記録",
+      "kind": "システム記録",
+      "title": "在庫システムの記録"
+    },
+    {
+      "id": "類-02",
+      "file": "rui-02.md",
+      "phase": 3,
+      "category": "照会回答",
+      "kind": "照会回答",
+      "title": "照会への回答書"
+    }
+  ]
+}
