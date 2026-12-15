@@ -39,7 +39,7 @@ Mac / Linux でも動く作りですが、まだ確認できていません。�
 ## 準備
 
 ```sh
-npm install
+npm install --omit=dev
 npm start
 ```
 
@@ -120,6 +120,7 @@ AI への役割の指示は `desk/AGENTS.md` にあるので、AGENTS.md を読�
 ## 開発する人へ
 
 ```sh
+npm install         # テスト用のパッケージも入れる
 npm test            # Muse スペース版のテスト
 npm run muse:bundle # 資料（case/）や判定役の設定（judge/）を変えたら、データ束を作り直す
 ```

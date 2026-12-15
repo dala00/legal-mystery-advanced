@@ -23,7 +23,8 @@
 @media (max-width: 800px) {
   .lm-root .topbar { padding: 8px 12px; gap: 6px 10px; }
   .lm-root .case-title { font-size: 16px; }
-  .lm-root .stepper { order: 3; flex-basis: 100%; }
+  /* 段階は横にスクロールさせず、折り返して全部見せる */
+  .lm-root .stepper { order: 3; flex-basis: 100%; flex-wrap: wrap; overflow-x: visible; }
   .lm-root .stepper li { font-size: 13px; padding: 2px 8px; }
   .lm-root .topbar .btn { margin-left: auto; padding: 5px 10px; font-size: 14px; }
   .lm-root .banner { padding: 8px 12px; font-size: 14px; }

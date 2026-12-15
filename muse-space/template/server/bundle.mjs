@@ -1,7 +1,8 @@
 // データ束（base64 → gzip → JSON）をサーバー側で展開する。
 // このファイルはサーバー側でだけ読み込むこと。クライアントのバンドルに入れてはいけない。
 //
-// Node.js でも、Web 標準 API だけの実行環境（DecompressionStream と crypto.subtle がある環境）でも動く。
+// 使うのは Web 標準 API（DecompressionStream と crypto.subtle）だけ。Node.js なら 20 以上で動く。
+// 動的 import（import(...)）を禁止する実行環境があるので、このファイルでは使わない。
 
 function base64ToBytes(text) {
   const clean = text.replace(/\s+/g, '');
@@ -13,16 +14,14 @@ function base64ToBytes(text) {
 }
 
 async function gunzip(bytes) {
-  if (typeof DecompressionStream !== 'undefined') {
-    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    return new Uint8Array(await new Response(stream).arrayBuffer());
-  }
-  const zlib = await import('node:zlib');
-  return new Uint8Array(zlib.gunzipSync(bytes));
+  if (typeof DecompressionStream === 'undefined') throw new Error('この実行環境には DecompressionStream がないので、データ束を展開できません。');
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
 async function sha256Hex(bytes) {
-  const subtle = globalThis.crypto?.subtle ?? (await import('node:crypto')).webcrypto.subtle;
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw new Error('この実行環境には crypto.subtle がないので、データ束を照合できません。');
   const digest = new Uint8Array(await subtle.digest('SHA-256', bytes));
   return [...digest].map((b) => b.toString(16).padStart(2, '0')).join('');
 }

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createGame, countChars, citedIds, GameError, PUBLIC_ACTIONS, UI_ACTIONS } from '../template/server/game.mjs';
 import { JUDGE_SCHEMA } from '../template/server/judge.mjs';
 import { pack } from '../build-bundle.mjs';
-import { buildFixture, memoryStore, unpackText } from './helpers.mjs';
+import { buildFixture, memoryStore, unpackText, read, walk, MUSE, ROOT } from './helpers.mjs';
 
 const LOCKED_MARKER = 'FIXTURE-LOCKED-MARKER'; // 段階3 の資料の本文にだけ入っている目印
 const CRITERIA_MARKER = 'FIXTURE-CRITERIA-MARKER'; // 判定基準にだけ入っている目印
@@ -55,6 +55,57 @@ test('アクションの宣言と実装がそろっている', () => {
   const { game } = setup();
   assert.deepEqual([...game.actions].sort(), [...Object.keys(PUBLIC_ACTIONS), ...Object.keys(UI_ACTIONS)].sort());
   assert.deepEqual(Object.keys(PUBLIC_ACTIONS), ['getstate', 'fetchdoc', 'setnotes', 'setpleading', 'resetread', 'restart']);
+});
+
+test('サーバー側のテンプレートは、動的 import を使わない（禁止する実行環境がある）', () => {
+  const files = walk(`${MUSE}/template/server`).filter((f) => f.endsWith('.mjs'));
+  assert.ok(files.length >= 4);
+  for (const f of files) {
+    const code = read(f).replace(/^\s*\/\/.*$/gm, '');
+    assert.doesNotMatch(code, /\bimport\s*\(/, `${f} に動的 import がある`);
+    assert.doesNotMatch(code, /\brequire\s*\(|from\s+['"]node:/, `${f} が Node 専用のモジュールを読み込んでいる`);
+  }
+});
+
+test('画面用アクションの説明文は「呼ばないこと」で始まり、案内の文面と同じ', () => {
+  const lead = '画面用。チャットの相棒は呼ばないこと。';
+  for (const [name, a] of Object.entries(UI_ACTIONS)) assert.ok(a.description.startsWith(lead), name);
+  for (const a of Object.values(PUBLIC_ACTIONS)) assert.ok(!a.description.includes('画面用'));
+  assert.ok(read(ROOT, 'MUSE-SPACE.md').split(lead).length >= 3, '案内（第 3.1 節と検証項目 13）に同じ文面がある');
+});
+
+test('戻り値の形：案内の第 3.4 節に書いたキーと一致する', async () => {
+  const { run } = setup();
+  const keys = (o) => Object.keys(o).sort();
+  const state = await run('getstate');
+  assert.deepEqual(keys(state), ['deskLimit', 'docs', 'enabled', 'judging', 'judgment', 'lastStage', 'memoryChars', 'notes', 'pleading', 'read', 'stage', 'stageName', 'stages', 'submitted']);
+  assert.deepEqual(keys(state.docs[0]), ['category', 'chars', 'id', 'kind', 'stage', 'title']);
+  assert.deepEqual(keys(state.stages[0]), ['name', 'stage']);
+
+  const meta = await run('getmeta');
+  assert.deepEqual(keys(meta), ['caseNumber', 'charges', 'deskLimit', 'docKinds', 'phases', 'title']);
+  // docKinds は配列ではなく、種類の名前 → 実務メモ のマップ
+  assert.ok(!Array.isArray(meta.docKinds) && typeof meta.docKinds === 'object');
+  for (const k of Object.values(meta.docKinds)) assert.deepEqual(keys(k), ['name', 'pitfalls', 'purpose', 'who']);
+  for (const p of meta.phases) assert.deepEqual(keys(p).filter((k) => k !== 'date'), ['description', 'id', 'name']);
+  for (const c of meta.charges) assert.deepEqual(keys(c), ['amount', 'count', 'date', 'summary']);
+
+  const check = await run('selfcheck');
+  assert.deepEqual(keys(check), ['deskLimit', 'docCount', 'docsByPhase', 'docsPlainSha256', 'judgePlainSha256', 'totalChars']);
+  assert.ok(!Array.isArray(check.docsByPhase));
+
+  const id = state.docs[0].id;
+  assert.deepEqual(keys(await run('getdoc', { id })), ['id', 'text']);
+  assert.deepEqual(keys(await run('setenabled', { id, enabled: true })), ['deskLimit', 'enabled', 'memoryChars', 'ok', 'reason']);
+  assert.deepEqual(keys(await run('fetchdoc', { id })), ['body', 'chars', 'id', 'kind', 'title']);
+  assert.deepEqual(keys(await run('resetread')), ['memoryChars', 'ok', 'read']);
+  assert.deepEqual(keys(await run('advancestage')), ['ok', 'stage']);
+  for (const name of ['setnotes', 'setpleading', 'restart']) assert.deepEqual(await run(name, {}), { ok: true });
+
+  // 案内に、すべてのキーが書いてある
+  const guide = read(ROOT, 'MUSE-SPACE.md');
+  const section = guide.slice(guide.indexOf('### 3.4'), guide.indexOf('## 4.'));
+  for (const k of [...keys(state), ...keys(meta), ...keys(check), 'unknownIds', 'lockedIds', 'judgedAt', 'pitfalls', 'summary']) assert.ok(section.includes(k), `第 3.4 節に ${k} が無い`);
 });
 
 test('初期状態：段階1、解放済みの資料だけが本文なしで並ぶ', async () => {

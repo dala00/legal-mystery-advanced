@@ -20,6 +20,8 @@ npm test
 
 `bundle/` の 3 ファイルと、`MUSE-SPACE.md` の「照合する値」の表が書き換わります。まとめてコミットしてください。作り直しを忘れると、`npm test` が「束が古い」と知らせます。
 
+テストと `dev-server.mjs` には Node.js 20 以上が要ります（`template/server/bundle.mjs` が Web 標準の `DecompressionStream` と `crypto.subtle` だけを使うため）。Claude Code 版（`npm start`）は、これまでどおり 18 以上で動きます。
+
 `MUSE-SPACE.md` の検証手順には、束から決まる数値（最初に届いている資料の点数、`法-01` の字数など）を書いてあります。資料を変えてこれらがずれた場合も、`npm test` が知らせます。
 
 ## web/ の画面を変えたとき
@@ -35,6 +37,16 @@ node muse-space/dev-server.mjs --real   # 本物の束で動かす
 ```
 
 http://localhost:8788 を開きます。状態はメモリに持つだけで、裁判官は AI を呼ばずにダミーの判決を返します。
+
+## スペースの実行環境に合わせてあること
+
+Muse での再現テストで分かった制約です。`template/server/` を変えるときは守ってください（1 つ目と 2 つ目は `npm test` が確かめます）。
+
+- 動的 import（`import(...)`）と `node:` のモジュールを使わない。スペースのサーバー検証が拒否する。
+- 画面用のアクションもチャットから呼べるので、`UI_ACTIONS` の説明文は「画面用。チャットの相棒は呼ばないこと。」で始める。
+- アクションには戻り値の形の宣言が要る。戻り値のキーを変えたら、`MUSE-SPACE.md` の第 3.4 節も直す。
+- 保存と AI 実行の口は、呼び出しごとの `ctx` に付いている。`createGame` は単例で使う（`adapter.example.mjs` の冒頭）。
+- AI 実行のスキーマは zod。配線側で `JUDGE_SCHEMA` と同じ形に書き直して渡す。
 
 ## Claude Code 版との違い
 

@@ -29,7 +29,8 @@ export class GameError extends Error {
   }
 }
 
-// チャットの Muse から呼べる公開アクション。ここに無いものは画面（UI）専用
+// チャットの Muse から呼べる公開アクション。ここに無いものは画面（UI）専用。
+// 画面用のアクションもチャットから呼べてしまう環境があるので、説明文の先頭に「呼ばないこと」と書いてある
 export const PUBLIC_ACTIONS = {
   getstate: { description: 'ゲームの状態を返す（段階、届いている資料の一覧（本文なし）、AIに渡している資料、AI既読、メモ、最終弁論の下書き、判定結果）', params: {} },
   fetchdoc: { description: '「AIに渡す」にチェックされた資料の本文を返し、AI既読として記録する。チェックされていない資料・届いていない資料はエラー', params: { id: 'string（証拠番号）' } },
@@ -39,12 +40,12 @@ export const PUBLIC_ACTIONS = {
   restart: { description: 'ゲームを最初からやり直す（段階・チェック・既読・メモ・最終弁論・判決をすべて初期化）', params: {} },
 };
 export const UI_ACTIONS = {
-  getmeta: { description: '画面の固定情報（事件名、段階の説明、書類の種類の実務メモ）', params: {} },
-  getdoc: { description: '届いている資料の本文（画面表示用。AI既読にはしない）', params: { id: 'string' } },
-  setenabled: { description: '資料の「AIに渡す」を切り替える。上限を超えると ok:false と理由を返す', params: { id: 'string', ids: 'string[]（一括操作用。id の代わり）', enabled: 'boolean' } },
-  advancestage: { description: '次の段階へ進む（戻れない）', params: {} },
-  submitpleading: { description: '最終弁論を提出して裁判官 AI の判定を受ける（一度きり。判定に失敗したときは再提出できる）', params: { text: 'string' } },
-  selfcheck: { description: '束が正しく取り込まれたかを確かめるための、点数・字数・チェックサム（本文は含まない）', params: {} },
+  getmeta: { description: '画面用。チャットの相棒は呼ばないこと。画面の固定情報（事件名、段階の説明、書類の種類の実務メモ）', params: {} },
+  getdoc: { description: '画面用。チャットの相棒は呼ばないこと。届いている資料の本文（画面表示用。AI既読にはしない）', params: { id: 'string' } },
+  setenabled: { description: '画面用。チャットの相棒は呼ばないこと。資料の「AIに渡す」を切り替える。上限を超えると ok:false と理由を返す', params: { id: 'string', ids: 'string[]（一括操作用。id の代わり）', enabled: 'boolean' } },
+  advancestage: { description: '画面用。チャットの相棒は呼ばないこと。次の段階へ進む（戻れない）', params: {} },
+  submitpleading: { description: '画面用。チャットの相棒は呼ばないこと。最終弁論を提出して裁判官 AI の判定を受ける（一度きり。判定に失敗したときは再提出できる）', params: { text: 'string' } },
+  selfcheck: { description: '画面用。チャットの相棒は呼ばないこと。束が正しく取り込まれたかを確かめるための、点数・字数・チェックサム（本文は含まない）', params: {} },
 };
 
 const initialState = (pleadingTemplate) => ({ v: 1, stage: 1, enabled: [], read: [], notes: '', pleading: pleadingTemplate, judging: null, result: null });

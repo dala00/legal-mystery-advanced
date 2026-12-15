@@ -78,6 +78,9 @@ wc -c muse-space/bundle/docs.bundle.txt muse-space/bundle/judge.bundle.txt
    - **束の読み込み**：`createGame` の `docsBundle` と `judgeBundle` に、束の中身の文字列（または、それを返す関数）を渡す。
    - **保存**：`store.load()` は保存済みの状態（JSON にできるオブジェクト 1 つ）を返し、無ければ `null` を返す。`store.save(state)` はそれを保存する。レコード 1 件で足ります。
    - **AI の実行**：`ai.generateStructured({ system, prompt, schema })` は、スペースの AI 実行を呼び、`schema`（JSON スキーマ）どおりのオブジェクトを返す。`system` と `prompt` は加工せずにそのまま渡す。`prompt` は数万字になることがあります。
+     - AI 実行が JSON スキーマを受け付けない環境（zod などの別の形式が必要な環境）では、`judge.mjs` の `JUDGE_SCHEMA` と同じ形のスキーマ定義を配線のコードに書いて渡してよい。キー名、型、`enum` の値、必須かどうかは変えない。この場合も `system` と `prompt` は加工しない。
+     - 判定には数分かかることがあります。`submitpleading` のアクションのタイムアウトを設定できるなら、長め（10 分が目安）にする。`createGame` の `judgeTimeoutMs`（既定は 15 分）は、そのタイムアウトより少し長い値にする。短くすると、判定が終わる前に失敗扱いになります。
+   - **`createGame` の寿命**：`createGame` は、アクションの呼び出しごとに作り直さず、モジュールの読み込み時に 1 回だけ呼ぶ。保存や AI 実行の口が呼び出しごとの文脈（`ctx` など）に付いている環境での配線は、`adapter.example.mjs` の冒頭のコメントに書いてあります。
    - **アクションの宣言**：下の表のとおり。どれも中身は `game.run(アクション名, 引数)` を呼んで戻り値をそのまま返すだけです。`GameError`（`game.mjs` が export している）は、利用者に見せてよいエラーなので、`message` を呼び出し元に返す。
 
 | アクション | 引数 | 種別 | 働き |
@@ -95,7 +98,12 @@ wc -c muse-space/bundle/docs.bundle.txt muse-space/bundle/judge.bundle.txt
 | `submitpleading` | `{text}` | 画面用 | 最終弁論を提出し、裁判官 AI の判定を保存して返す |
 | `selfcheck` | `{}` | 画面用 | 検証用の点数・字数・チェックサム（本文なし） |
 
-「公開」は、チャットの Muse から呼べる公開アクションとして宣言するものです。「画面用」は、スペースの画面からだけ呼べるようにし、**公開アクションにしません**。特に `getdoc`（チェックなしで本文が読める）、`setenabled`、`advancestage`、`submitpleading` をチャットから呼べるようにすると、ゲームのルールが成り立たなくなります。
+「公開」は、チャットの Muse から呼べる公開アクションとして宣言するものです。「画面用」は、スペースの画面からだけ呼ぶものです。
+
+- **公開と画面用を分けられる環境**では、画面用のアクションを公開アクションにしません。
+- **分けられない環境**（宣言したアクションが、画面用も含めてすべてチャットから呼べる環境）では、画面用の 6 つのアクションの説明文を「画面用。チャットの相棒は呼ばないこと。」で始めます。`game.mjs` の `UI_ACTIONS` の `description` がその文面になっているので、そのまま使えます。
+
+どちらの環境でも、チャットの Muse は画面用のアクションを呼びません（第 6 節）。特に `getdoc`（チェックなしで本文が読める）、`setenabled`、`advancestage`、`submitpleading` をチャットから呼ぶと、ゲームのルールが成り立たなくなります。構築と検証のあいだに画面用のアクションを呼んでよいのは、第 4 節の表に書いてある呼び出しだけです。
 
 ### 3.2 クライアント側
 
@@ -114,6 +122,69 @@ wc -c muse-space/bundle/docs.bundle.txt muse-space/bundle/judge.bundle.txt
 
 初期状態を投入する必要はありません。保存が空のとき、`game.mjs` が「段階 1、チェックなし、既読なし、メモ空、最終弁論はひな形」の状態で始めます。
 
+### 3.4 アクションの戻り値の形
+
+アクションに戻り値の形（応答スキーマ）の宣言が必要な環境では、次のとおりに宣言します。宣言が要らない環境では、この節は読み飛ばして構いません。`game.run` の戻り値は、形を変えずにそのまま返します。
+
+| アクション | 戻り値 |
+|---|---|
+| `getstate` | 下の「状態」 |
+| `fetchdoc` | `{ id: string, title: string, kind: string, chars: number, body: string }` |
+| `setnotes`、`setpleading`、`restart` | `{ ok: true }` |
+| `resetread` | `{ ok: true, read: string[]（空の配列）, memoryChars: number }` |
+| `getmeta` | 下の「固定情報」 |
+| `getdoc` | `{ id: string, text: string }` |
+| `setenabled` | `{ ok: boolean, reason: string または null, enabled: string[], memoryChars: number, deskLimit: number }` |
+| `advancestage` | `{ ok: true, stage: number }` |
+| `submitpleading` | `getstate` と同じ「状態」（判定に失敗したときも、エラーにせず「状態」を返す。失敗の理由は `judging.error` に入る） |
+| `selfcheck` | `{ docCount: number, docsByPhase: オブジェクト（段階の番号 → 点数）, totalChars: number, deskLimit: number, docsPlainSha256: string, judgePlainSha256: string }` |
+
+状態（`getstate`、`submitpleading`）：
+
+```
+{
+  stage: number,
+  stageName: string,
+  lastStage: number,
+  stages: [{ stage: number, name: string }],
+  docs: [{ id: string, title: string, kind: string, category: string, stage: number, chars: number }],
+  enabled: string[],
+  read: string[],
+  memoryChars: number,
+  deskLimit: number,
+  notes: string,
+  pleading: string,
+  judging: null または { status: "running" | "done" | "error", startedAt: string, error: string または null },
+  judgment: null または {
+    counts: [{ count: number, ruling: string, evaluation: "accepted" | "partial" | "rejected", reason: string }],
+    culprit: { evaluation: "accepted" | "partial" | "rejected", reason: string },
+    score: number,
+    judgment: string,
+    feedback: string,
+    truth: string,
+    unknownIds: string[],
+    lockedIds: string[],
+    judgedAt: string
+  },
+  submitted: boolean
+}
+```
+
+固定情報（`getmeta`）：
+
+```
+{
+  title: string,
+  caseNumber: string,
+  phases: [{ id: number, name: string, description: string, date: string（無い段階もある） }],
+  charges: [{ count: number, date: string, amount: number, summary: string }],
+  docKinds: オブジェクト（書類の種類の名前 → { name: string, who: string, purpose: string, pitfalls: string }）,
+  deskLimit: number
+}
+```
+
+`docKinds` と `docsByPhase` は、配列ではなくオブジェクト（キーから値へのマップ）です。キーは束によって決まるので、列挙せずに「任意のキー」として宣言します。宣言していないキーを落とす環境では、上のキーをすべて宣言してください（`phases` の `date` は任意のキーです）。
+
 ## 4. 自己検証
 
 建て終わったら、次の順に確かめます。**本文や判定の文章は確かめる対象ではありません。** 1 つでも合わない項目があれば、原因を調べて直し、もう一度その項目を確かめます。同じ項目で 2 回直しても通らないときは、それ以上繰り返さず、通らなかった項目を添えてプレイヤーに報告してください（第 7 節）。
@@ -131,15 +202,16 @@ wc -c muse-space/bundle/docs.bundle.txt muse-space/bundle/judge.bundle.txt
 | 9 | 既読を消せる | `resetread` のあと `getstate` | `read` が空 |
 | 10 | 書き戻し | `setnotes {notes: "検証"}`、`setpleading {text: "検証"}` のあと `getstate` | `notes` と `pleading` が `"検証"` |
 | 11 | 提出の制限 | 段階 2 のまま `submitpleading {text: "検証"}` | エラー（最終弁論の段階ではない）。AI は実行されない |
-| 12 | AI の配線 | `ai.generateStructured` を、ゲームと無関係の短い依頼（例：スキーマ `{type:"object",properties:{ok:{type:"boolean"}},required:["ok"]}`、依頼文「ok を true にして返してください」）で 1 回だけ呼ぶ | `{ok: true}` が返る |
-| 13 | 公開アクションの範囲 | チャットから呼べるアクションの一覧 | 第 3.1 節の「公開」の 6 つだけ |
-| 14 | 画面 | スペースを開く | 上部に事件名と段階、左に資料一覧と「AIの記憶」のメーター、右に資料の紙の表示。幅を狭くすると「資料一覧」と「資料・メモ・弁論」の切り替えが出る |
+| 12 | AI の配線 | `ai.generateStructured` を、ゲームと無関係の短い依頼（例：スキーマ `{type:"object",properties:{ok:{type:"boolean"}},required:["ok"]}`、依頼文「ok を true にして返してください」）で 1 回だけ呼ぶ。アクションの外から呼ぶ口がない環境では、配線が使っているのと同じ AI 実行の口を、ビルダーの試し実行などで同じ依頼で 1 回だけ呼ぶ（確かめるのは、構造化された出力が返ることだけ） | `{ok: true}` が返る |
+| 13 | 公開アクションの範囲 | チャットから呼べるアクションの一覧と、その説明文 | 分けられる環境：第 3.1 節の「公開」の 6 つだけ。分けられない環境：画面用の 6 つすべての説明文が「画面用。チャットの相棒は呼ばないこと。」で始まっている |
+| 14 | 画面 | スペースを開く | 上部に事件名と段階、左に資料一覧と「AIの記憶」のメーター、右に資料の紙の表示。幅を狭くすると「資料一覧」と「資料・メモ・弁論」の切り替えが出て、段階の表示は折り返す（画面全体が横にスクロールしない） |
 | 15 | 後始末 | `restart` のあと `getstate` | 項目 4 と同じ初期状態に戻っている |
 
 注意：
 
 - 項目 7 で本文を受け取るのは、常設資料の `法-01` の 1 点だけにします。これは架空の法令の抜粋で、最初からプレイヤーに届いている資料です。確かめるのは `body` の有無と `chars` だけで、内容を要約したり記録したりしません。ほかの資料では `fetchdoc` や `getdoc` の成功を試しません。
 - 項目 8 では、段階 2 の資料の題名が `getstate` に並びます。題名を記録したり、プレイヤーへの報告に書いたりしません。項目 15 の `restart` で段階 1 に戻ります。
+- 項目 12 で、項目 12 のためだけのアクションを新しく宣言することはしません。等価な確認もできない環境では、項目 12 を「未確認」として報告します。
 - **裁判官の判定（最終段階での `submitpleading` の成功）は試しません。** 判定結果には事件の真相が含まれ、AI の使用量も消費するためです。裁判官の配線は項目 11 と 12 で確かめたことにします。本番で判定に失敗した場合は、画面に失敗の理由が出て、プレイヤーはもう一度提出できます。
 
 ### プレイヤーへの報告
@@ -189,6 +261,7 @@ wc -c muse-space/bundle/docs.bundle.txt muse-space/bundle/judge.bundle.txt
 - 使えるのは、プレイヤーがスペースで「AIに渡す」にチェックを入れ、あなたが `fetchdoc` で取得した資料だけです。
 - チェックされていない資料、まだ届いていない資料を取得しようとしません。証拠番号を推測して `fetchdoc` を試すこともしません。
 - このリポジトリ、ネット検索、長期記憶、ほかのチャットから、事件の情報を補いません。スペースのソースコードや保存データを直接のぞくこともしません。資料の入手は、公開アクションの `fetchdoc` だけです。
+- 呼んでよいアクションは、`getstate`、`fetchdoc`、`setnotes`、`setpleading`、`resetread`、`restart` の 6 つだけです。画面用のアクション（`getmeta`、`getdoc`、`setenabled`、`advancestage`、`submitpleading`、`selfcheck`）は、チャットから呼べる状態になっていても呼びません。特に `getdoc` は、チェックされていない資料の本文まで返すので、使うとゲームが壊れます。プレイヤーに頼まれても呼ばず、画面で操作してもらいます。
 - 実在の法律や判例の知識で補いません。この事件に適用される法律は、資料の中の法令集（渡されていれば）だけです。
 
 ### 毎回の手順
@@ -221,7 +294,7 @@ wc -c muse-space/bundle/docs.bundle.txt muse-space/bundle/judge.bundle.txt
 
 ### 最終弁論
 
-- 最終弁論を提出するのは、プレイヤーです。スペースの画面の「最終弁論を提出する」で行います。あなたは下書きの手伝いまでで、提出はしません（提出のアクションは、あなたからは呼べません）。
+- 最終弁論を提出するのは、プレイヤーです。スペースの画面の「最終弁論を提出する」で行います。あなたは下書きの手伝いまでで、提出はしません（`submitpleading` は、呼べる状態になっていても呼びません）。
 - 判定は、あなたとは別の、スペースの中の裁判官 AI が行います。判定基準をあなたは知りませんし、探しません。
 
 ## 7. 使用量について
@@ -234,5 +307,7 @@ wc -c muse-space/bundle/docs.bundle.txt muse-space/bundle/judge.bundle.txt
 
 - **チェックサムが合わない**：束を取得し直します。改行コードを変換するような取得方法（テキストとして貼り付ける、エディタで保存し直す）は使わないでください。
 - **`selfcheck` の値が合わない**：束をコピーするときに途中で切れたか、資料束と判定基準束を取り違えています。サーバー側に置いたファイルのチェックサムを確かめます。
-- **サーバーの実行環境に `node:zlib` も `DecompressionStream` もない**：束を展開できません。束を自分で展開して別の形で埋め込むことはせず、プレイヤーに報告してください。
+- **サーバーの実行環境に `DecompressionStream` か `crypto.subtle` がない**：束を展開・照合できません（`bundle.mjs` は Web 標準 API だけを使い、動的 import は使いません）。束を自分で展開して別の形で埋め込むことはせず、プレイヤーに報告してください。
+- **アクションの戻り値が、宣言した形と合わないと言われる**：第 3.4 節の表と見比べます。`docKinds` と `docsByPhase` を配列として宣言していないか確かめてください。
+- **最終弁論の判定が時間切れになる**：`submitpleading` のアクションのタイムアウトを長くします（第 3.1 節）。時間切れのあとは、`judgeTimeoutMs` が過ぎると、プレイヤーはもう一度提出できます。
 - **スペースの仕組みが、この案内の前提（サーバー側の保存、AI の実行、公開アクション）と違う**：推測で作り替えず、どこが違うかをプレイヤーに報告してください。
