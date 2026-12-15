@@ -3,9 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server/server.mjs"
+    "start": "node server/server.mjs",
+    "test": "node --test \"muse-space/test/*.test.mjs\"",
+    "muse:bundle": "node muse-space/build-bundle.mjs"
   },
   "dependencies": {
     "marked": "^12.0.2"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
   }
 }

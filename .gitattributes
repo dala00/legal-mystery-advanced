@@ -1,0 +1,2 @@
+# Muse スペース版のデータ束は、チェックサムで照合する。改行コードを変換させない
+muse-space/bundle/*.bundle.txt -text
